@@ -372,6 +372,36 @@ button.cnt:hover{border-color:var(--line2);color:var(--ink);background:var(--rai
 h2 .qm{vertical-align:3px}
 #helpB p{margin:0 0 12px;font-size:15px;line-height:1.5}
 #vSvc .odo.plate{width:100%;margin:16px 0 4px}
+.ttl small{overflow:visible}
+.carb{position:relative;display:inline-flex;align-items:center;gap:4px;min-height:0;padding:0;border:0;background:none;font:500 13px Manrope,sans-serif;color:var(--sec);white-space:nowrap;flex:none}
+.carb:hover{background:none;color:var(--ink)}
+.carb::after{content:"";position:absolute;inset:-6px -8px -14px}
+.carb svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.carl{display:grid;gap:8px;margin:12px 0}
+.carr{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-height:64px;padding:10px 16px;border-radius:14px;background:transparent;border:1px solid var(--line2);text-align:left}
+.carr b{font-weight:600;font-size:16px}
+.carr span{font-size:13px;font-weight:500;color:var(--mute)}
+.carr[aria-pressed=true]{background:var(--raised);border-color:rgba(238,240,245,.45)}
+.eng{display:flex;gap:8px;margin:8px 0 12px}
+.eng button{flex:1;padding:0 8px;font-size:14px;font-weight:500;background:transparent;color:var(--sec)}
+.eng button[aria-pressed=true]{background:var(--raised);color:var(--ink);border-color:rgba(238,240,245,.45)}
+.qb.wide{grid-column:1/-1}
+.tsum>.tiny{grid-column:1/-1;margin:0}
+.dvs{display:grid;gap:10px;margin:20px 0 8px}
+.dv{display:grid;grid-template-columns:86px minmax(0,1fr) 62px;gap:12px;align-items:center;font-size:14px;color:var(--sec)}
+.dv b{font:500 16px "JetBrains Mono",monospace;color:var(--ink);text-align:right}
+.dvt{position:relative;height:12px;border-radius:4px;background:rgba(238,240,245,.06)}
+.dvt::before{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:1px;background:rgba(238,240,245,.3)}
+.dvt i{position:absolute;top:0;bottom:0;border-radius:3px;background:var(--c);transition:width .3s var(--ease)}
+.dvl .dvt{background:none;height:auto;display:flex;justify-content:space-between}
+.dvl .dvt::before{display:none}
+.dvl em{font:400 12px "JetBrains Mono",monospace;font-style:normal;color:var(--mute)}
+.dvl b{font:400 12px Manrope,sans-serif;color:var(--mute)}
+.cyl.c5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.cyl.c5 b{font-size:16px}
+@media(max-width:520px){.cyl.c5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.grpf{display:flex;gap:8px;align-items:center;margin-top:12px}
+.grpf .tin{width:120px;flex:none}
 footer{padding:8px 4px 40px 4px;padding-bottom:96px;color:var(--mute);font-size:13px}
 </style>
 </head>
@@ -381,7 +411,7 @@ footer{padding:8px 4px 40px 4px;padding-bottom:96px;color:var(--mute);font-size:
   <div class="ttl">
     <span class="lg" id="logo" aria-hidden="true"><svg viewBox="0 0 28 28"><path d="M5 20a10 10 0 1 1 18 0" fill="none" stroke="#62b6ff" stroke-width="2.5" stroke-linecap="round"/><path d="M14 19l5-7" stroke="#eef0f5" stroke-width="2" stroke-linecap="round"/><circle cx="14" cy="19" r="2" fill="#eef0f5"/></svg></span>
     <a class="back" id="back" href="#today" aria-label="Назад к сводке" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
-    <div><span class="pt" id="pageT" role="heading" aria-level="1">Сводка</span><small><span>Nissan Murano</span><span aria-hidden="true">·</span><span class="chip" id="chip"><i></i><span id="chipT">не подключено</span></span></small></div>
+    <div><span class="pt" id="pageT" role="heading" aria-level="1">Сводка</span><small><button class="carb" id="carB" type="button" aria-label="Выбрать машину"><span id="carN">Nissan Murano</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg></button><span aria-hidden="true">·</span><span class="chip" id="chip"><i></i><span id="chipT">не подключено</span></span></small></div>
   </div>
 </header>
 <div id="vToday">
@@ -397,6 +427,7 @@ footer{padding:8px 4px 40px 4px;padding-bottom:96px;color:var(--mute);font-size:
   <details class="how" id="tdHowBox"><summary>Что значит эта цифра</summary><div id="tdHow"></div></details>
 </section>
 <nav class="qa" aria-label="Разделы">
+  <a class="qb wide" id="qaInj" href="#inj" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v5l-1.5 2v5h-3v-5L9 8z"/><path d="M12 18v3M8.5 17.5L7 20M15.5 17.5L17 20"/></svg>Форсунки</a>
   <a class="qb" href="#diag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2.5-6 5 12 2.5-6H21"/></svg>Диагностика</a>
   <a class="qb" href="#trip"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h8.5a3.5 3.5 0 0 0 0-7h-9a3.5 3.5 0 0 1 0-7H16"/></svg>Поездка</a>
   <button class="qb" id="qaFuel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M2 21h14M7 8h4M14 10h2a2 2 0 0 1 2 2v4a1.5 1.5 0 0 0 3 0V9l-3-3"/></svg>Заправка</button>
@@ -502,7 +533,7 @@ footer{padding:8px 4px 40px 4px;padding-bottom:96px;color:var(--mute);font-size:
 
 <section class="card" id="secExp" data-sub="money">
   <h2>Расходы</h2>
-  <p class="sub">Бензин и работы из журнала считаются сами. Страховку, налог, мойку и остальное добавляйте здесь</p>
+  <p class="sub">Топливо и работы из журнала считаются сами. Страховку, налог, мойку и остальное добавляйте здесь</p>
   <div class="tsum t3" id="expSum"></div>
   <h3 class="hh">Прогноз</h3>
   <div class="tsum t3" id="fcSum"></div>
@@ -549,7 +580,7 @@ footer{padding:8px 4px 40px 4px;padding-bottom:96px;color:var(--mute);font-size:
   <p class="tiny">Файлы видны только вам, пока вы не поделитесь приложением. Нажмите на файл, чтобы открыть его на весь экран</p>
   <h3 class="hh">Напоминания</h3>
   <div class="row"><button id="bIcs">Напоминания в календарь iPhone</button></div>
-  <p class="tiny">Скачается файл с напоминаниями: ОСАГО, замены по сроку и пробегу, резина, налог, осмотр и подготовка к сезону. Откройте его на iPhone и нажмите «Добавить все». Повторное добавление может создать дубли, поэтому старые события Murano сначала лучше удалить</p>
+  <p class="tiny">Скачается файл с напоминаниями: ОСАГО, замены по сроку и пробегу, резина, налог, осмотр и подготовка к сезону. Откройте его на iPhone и нажмите «Добавить все». Повторное добавление может создать дубли, поэтому старые события этой машины сначала лучше удалить</p>
 </section>
 
 <section class="card" id="secLog" data-sub="work">
@@ -562,11 +593,44 @@ footer{padding:8px 4px 40px 4px;padding-bottom:96px;color:var(--mute);font-size:
 <section class="card" data-sub="docs">
   <details>
     <summary>Резервная копия</summary>
-    <p class="tiny">Данные хранятся только в этом браузере. Скопируйте их и сохраните, например, в Заметки. Так же можно перенести их между версиями приложения: в Claude и в Bluefy.</p>
+    <p class="tiny">Данные хранятся только в этом браузере. Копия делается для выбранной машины. Скопируйте её и сохраните, например, в Заметки. Так же можно перенести их между версиями приложения: в Claude и в Bluefy.</p>
     <div class="row"><button id="bBackup">Скопировать данные</button></div>
     <label class="f" for="restoreTxt" style="margin-top:14px">Восстановить из копии</label>
     <textarea id="restoreTxt" placeholder="Вставьте сюда скопированные данные"></textarea>
     <div class="row"><button id="bRestore">Восстановить</button></div>
+  </details>
+</section>
+</div>
+
+<div id="vInj" hidden>
+<section class="card hero">
+  <div class="hhead"><span class="lbl">Отклонение подачи<button class="qm" type="button" data-help="inj" aria-label="Пояснение: отклонение подачи">?</button></span><span class="pill" id="injWhen">замеров не было</span></div>
+  <div id="injDev"></div>
+  <div class="alert" id="injWarn" hidden><span class="dt" style="--c:var(--yel)"></span><span id="injWarnT"></span></div>
+  <div class="acts" style="margin-top:20px"><button class="main" id="bInj" hidden>Прочитать форсунки</button><a class="btnl" id="injConn" href="#diag">Подключить адаптер</a><button id="bInjDemo">Демо-замер</button></div>
+  <p class="msg" id="injMsg">Прогрейте мотор и оставьте на холостых</p>
+</section>
+<section class="card">
+  <h2>Подача</h2>
+  <div class="tsum" id="injFeed" style="margin-top:12px"></div>
+  <div id="injSw"></div>
+</section>
+<section class="card">
+  <h2>Обратка<button class="qm" type="button" data-help="ret" aria-label="Пояснение: обратка">?</button></h2>
+  <ul class="jr" id="retList"></ul>
+  <div class="row"><button id="bRet">Записать замер манометром</button></div>
+</section>
+<section class="card">
+  <h2>История замеров</h2>
+  <ul class="jr" id="injHist"></ul>
+</section>
+<section class="card">
+  <details>
+    <summary>Все данные блока</summary>
+    <pre id="injRaw">Пусто</pre>
+    <p class="tiny">Здесь можно прочитать любую группу измерений блока двигателя, как в VCDS или «Вася диагност»</p>
+    <div class="grpf"><input class="tin" id="grpN" type="text" inputmode="numeric" autocomplete="off" placeholder="номер" aria-label="Номер группы"><button class="sm" id="bGrp">Прочитать группу</button></div>
+    <p class="msg" id="grpOut" style="text-align:left"></p>
   </details>
 </section>
 </div>
@@ -597,7 +661,7 @@ footer{padding:8px 4px 40px 4px;padding-bottom:96px;color:var(--mute);font-size:
 </div>
 
 <footer>
-  Версия 0.13. Приложение только читает данные и ничего не меняет в машине, кроме стирания ошибок по вашей команде. В этой версии проверяются двигатель и вариатор через стандартный OBD2, самотесты мотора, пробег и показания в поездке. ABS, VDC и подушки безопасности появятся в следующих версиях.
+  Версия 0.14. Приложение только читает данные и ничего не меняет в машине, кроме стирания ошибок по вашей команде. Работает с Nissan Murano и дизельным Volkswagen Touareg: ошибки и самотесты мотора через OBD2, показания в поездке, у Touareg ещё группы измерений и насос-форсунки. ABS и подушки безопасности появятся в следующих версиях.
 </footer>
 </div>
 
@@ -647,8 +711,12 @@ footer{padding:8px 4px 40px 4px;padding-bottom:96px;color:var(--mute);font-size:
       <label class="f" data-f="tyear">Год выпуска<input id="fTYear" type="text" inputmode="numeric" autocomplete="off" placeholder="2021"></label>
       <label class="f" data-f="tread">Протектор, мм<input id="fTread" type="text" inputmode="decimal" autocomplete="off" placeholder="7,5"></label>
     </div>
+    <div class="f2">
+      <label class="f" data-f="pfeed">Подача, бар<input id="fPF" type="text" inputmode="decimal" autocomplete="off" placeholder="7,5"></label>
+      <label class="f" data-f="pret">Обратка, бар<input id="fPR" type="text" inputmode="decimal" autocomplete="off" placeholder="необязательно"></label>
+    </div>
     <label class="f" data-f="cost"><span id="fCostL">Стоимость, ₽</span><input id="fCost" type="text" inputmode="numeric" autocomplete="off" placeholder="необязательно"></label>
-    <label class="f" data-f="note">Заметка<input id="fNote" type="text" autocomplete="off" placeholder="например: масло Nissan NS-2, сервис на Ленина"></label>
+    <label class="f" data-f="note">Заметка<input id="fNote" type="text" autocomplete="off" placeholder="например: какое масло, какой сервис"></label>
     <div class="f" data-f="files"><span>Фото или PDF</span>
       <div class="thumbs" id="fThumbs"></div>
       <label class="filebtn"><input id="fFiles" type="file" accept="image/*,application/pdf" multiple>Прикрепить фото или файл</label>
@@ -683,6 +751,15 @@ footer{padding:8px 4px 40px 4px;padding-bottom:96px;color:var(--mute);font-size:
     <div class="row center"><a class="btnl" id="vOpen" href="#" target="_blank" rel="noopener">Открыть отдельно</a><button class="danger" id="vDel">Убрать</button><button class="main" id="vClose">Закрыть</button></div>
   </div>
 </div>
+<div class="modal" id="carM" hidden>
+  <div class="box" role="dialog" aria-modal="true" aria-labelledby="carT">
+    <h3 id="carT">Машина</h3>
+    <div class="carl" id="carL"></div>
+    <div id="carE" hidden><p class="tiny">Мотор Touareg</p><div class="eng"><button type="button" data-eng="25">2.5 TDI, 5 цил.</button><button type="button" data-eng="50">5.0 V10 TDI</button></div></div>
+    <p class="tiny">При подключении адаптера машина определяется сама. У каждой свои пробег, работы, расходы и поездки</p>
+    <div class="row"><button class="main" type="button" id="carOk">Готово</button></div>
+  </div>
+</div>
 <div class="modal" id="helpM" hidden>
   <div class="box" role="dialog" aria-modal="true" aria-labelledby="helpT">
     <h3 id="helpT"></h3>
@@ -710,6 +787,22 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const plural = (n, a, b, c) => { const m = n % 10, h = n % 100; return m === 1 && h !== 11 ? a : m >= 2 && m <= 4 && (h < 12 || h > 14) ? b : c; };
+
+/* ---------- Машины ---------- */
+const CARS = {
+  murano: {name: 'Nissan Murano', short: 'Murano', full: 'Nissan Murano Z51, 3.5 VQ35DE, вариатор, 2011', fuel: 'Бензин', per: 'бензине', trans: 'Коробка (вариатор)', transGen: 'вариатора', diesel: false, inj: false,
+    tank: 82, cons: 13, consSrc: 'типичный для Murano 3.5', tax: 'у вас 249 л.с.', brand: 'Nissan (двигатель или вариатор)'},
+  touareg: {name: 'Volkswagen Touareg', short: 'Touareg', full: 'Volkswagen Touareg 7L, дизель TDI, насос-форсунки', fuel: 'Дизель', per: 'дизеле', trans: 'Коробка (АКПП)', transGen: 'АКПП', diesel: true, inj: true,
+    tank: 100, cons: 11, consSrc: 'типичный для Touareg 2.5 TDI', tax: 'она указана в СТС', brand: 'Volkswagen'}
+};
+const CARKEY = 'garage.car.v1', VINKEY = 'garage.vin.v1', ENGKEY = 'garage.touareg.eng';
+let CID = 'murano';
+try { const c = localStorage.getItem(CARKEY); if (CARS[c]) CID = c; } catch (e) {}
+let CAR = CARS[CID];
+const K = n => CID + '.' + n;
+const PER = [];
+const perCar = f => { PER.push(f); f(); };
+const engT = () => { try { return localStorage.getItem(ENGKEY) === '50' ? '50' : '25'; } catch (e) { return '25'; } };
 
 /* ---------- База расшифровки ошибок ---------- */
 const SEV = {3:'Срочно', 2:'Скоро в сервис', 1:'Планово'};
@@ -832,17 +925,42 @@ for (let n = 1; n <= 6; n++) DB['P030' + n] = [
   'Простая проверка: переставить катушку на соседний цилиндр. Если пропуски «переехали», виновата катушка. Если Check Engine мигает, не нагружайте мотор: страдает катализатор.'
 ];
 
+// дизель Touareg
+const DBT = {
+P0101:['Расходомер воздуха: недостоверные показания',2,'Загрязнён расходомер, подсос воздуха после него, трещины патрубков наддува.','Проверить патрубки и разъём, почистить или заменить расходомер.'],
+P0102:['Расходомер воздуха: слабый сигнал',2,'Расходомер, проводка.','Проверить разъём и проводку, затем расходомер.'],
+P0103:['Расходомер воздуха: сильный сигнал',2,'Расходомер, проводка.','Проверить разъём и проводку, затем расходомер.'],
+P0183:['Датчик температуры топлива: высокий сигнал',1,'Датчик или обрыв проводки.','Проверить разъём и датчик.'],
+P0234:['Наддув выше нормы',3,'Закоксована геометрия турбины, клапан управления наддувом, вакуумные шланги.','Не нагружать мотор. Проверить ход геометрии турбины и вакуум.'],
+P0299:['Наддув ниже нормы',2,'Трещина патрубка, интеркулер, клапан наддува, геометрия турбины.','Проверить герметичность наддува, затем вакуум и турбину.'],
+P0380:['Свечи накаливания: цепь',1,'Реле свечей, проводка.','Проверить реле и свечи до морозов.'],
+P0401:['EGR: недостаточный поток',2,'Нагар в клапане EGR и каналах.','Почистить клапан и каналы.'],
+P0402:['EGR: избыточный поток',2,'Клапан EGR не закрывается.','Почистить или заменить клапан.'],
+P0403:['EGR: электрическая цепь',2,'Клапан, проводка.','Проверить разъём и клапан.'],
+P0670:['Блок управления свечами накаливания: цепь',1,'Блок свечей, проводка.','Проверить питание и блок.'],
+P2002:['Сажевый фильтр работает хуже нормы',2,'Фильтр забит или повреждён.','Проверить перепад давления и возможность прожига.']
+};
+for (let n = 1; n <= 10; n++) {
+  const q = 'цилиндр ' + n, c2 = v => String(v).padStart(4, '0');
+  DBT['P' + c2(n < 10 ? 200 + n : 210)] = ['Насос-форсунка, ' + q + ': электрическая цепь', 3, 'Обрыв или замыкание в жгуте под клапанной крышкой, клапан насос-форсунки.', 'Проверить жгут и разъём форсунок, сопротивление клапана. Чаще виноват жгут, а не форсунка.'];
+  DBT['P' + c2(263 + (n - 1) * 3)] = ['Баланс мощности, ' + q + ': отклонение', 3, 'Насос-форсунка этого цилиндра, низкая компрессия, износ кулачка распредвала.', 'Посмотреть отклонение подачи в разделе «Форсунки», проверить компрессию и кулачок.'];
+  DBT['P' + c2(n < 10 ? 300 + n : 310)] = ['Пропуски воспламенения, ' + q, 3, 'Насос-форсунка, компрессия, воздух в топливе.', 'Посмотреть раздел «Форсунки» и проверить компрессию.'];
+  DBT['P' + c2(n < 10 ? 670 + n : 680)] = ['Свеча накаливания, ' + q + ': цепь', 1, 'Перегорела свеча или проводка.', 'Проверить свечу и разъём, лучше до морозов.'];
+}
+DBT.P0300 = ['Пропуски воспламенения в разных цилиндрах', 3, 'Воздух в топливе, низкое давление подачи, износ насос-форсунок.', 'Проверить топливный фильтр, тандемный насос и подсос воздуха.'];
+const NOTVW = /Murano|VQ35|вариатор|Nissan|VDC|зажиган|свеч|кислород|A\/F|состава смеси|катушк|бензо/i;
 function describe(code) {
-  const d = DB[code];
+  const d = CID === 'touareg' ? DBT[code] || (DB[code] && !NOTVW.test(DB[code].join(' ')) ? DB[code] : null) : DB[code];
   if (d) return {t:d[0], s:d[1], why:d[2], todo:d[3], known:true};
   const L = code[0], g = code.slice(1, 3), x = code[1];
   let t = 'Неизвестная ошибка';
   if (L === 'P') {
-    if (x === '1' || x === '3') t = 'Специфическая ошибка Nissan (двигатель или вариатор)';
+    if (x === '1' || x === '3') t = 'Специфическая ошибка ' + CAR.brand;
     else t = ({'00':'Топливо, воздух, дополнительные системы','01':'Подача топлива и воздуха','02':'Подача топлива и воздуха (форсунки)','03':'Зажигание и пропуски','04':'Система снижения выбросов','05':'Скорость, холостой ход, входные сигналы','06':'Блок управления и выходные сигналы','07':'Коробка (вариатор)','08':'Коробка (вариатор)','09':'Коробка (вариатор)','0A':'Гибридная система','20':'Топливо, воздух, датчики','21':'Дроссель и подача воздуха','22':'Топливо и воздух','24':'Система паров бензина','2A':'Датчики состава смеси'})[g] || 'Двигатель или коробка';
   } else if (L === 'C') t = 'Шасси (ABS, VDC, рулевое)';
   else if (L === 'B') t = 'Кузовная электроника';
   else if (L === 'U') t = 'Связь между блоками';
+  if (CID === 'touareg') t = t.replace(/вариатор/g, 'АКПП');
   return {t:t + ': подробной расшифровки пока нет', s:2, why:'Этой ошибки ещё нет в базе приложения.', todo:'Пришлите код Claude: расшифрует и добавит в следующую версию.', known:false};
 }
 
@@ -921,9 +1039,33 @@ function isoTp(h, bytes) {
   for (let i = 6, sq = 1; i < bytes.length; i += 7, sq++) lines.push(h + hex(pad([0x20 | (sq & 15), ...bytes.slice(i, i + 7)])));
   return lines.join('\r');
 }
+// демо-блок VW: отвечает теми же кадрами TP 2.0, что и настоящий
+function vagSim() {
+  let raw = false, sh = '', rs = 0;
+  const j = (v, d) => v + (Math.random() - 0.5) * d, ds = v => [0x33, 10, Math.round(128 + j(v, 0.12) * 25.5)];
+  const G = {1: () => [[1, 20, Math.round(j(200, 3))], [0x27, 30, Math.round(j(64, 3))], [3, 20, 102], [5, 10, 187]], 4: () => [[1, 20, 200], [4, 10, 107], [3, 20, 102], [9, 10, 130]], 7: () => [[5, 10, 142], [5, 10, 128], [5, 10, 187], [0x25, 0, 0]],
+    13: () => [ds(0.31), ds(-0.55), ds(1.74), ds(-0.82)], 14: () => [ds(-0.68), [0x25, 0, 0], [0x25, 0, 0], [0x25, 0, 0]], 18: () => [0, 0, 0, 0].map(v => [0x36, 0, v]), 19: () => [[0x36, 0, 0]],
+    23: () => [[0x2F, 2, 131], [0x2F, 2, 124], [0x2F, 2, 149], [0x2F, 2, 126]], 24: () => [[0x2F, 2, 129]]};
+  return k => {
+    if (k === 'ATSPB') { raw = true; return 'OK'; }
+    if (/^ATD$|^ATSP[0-9A]$/.test(k)) { raw = false; return 'OK'; }
+    if (/^ATSH/.test(k)) { sh = k.slice(4); return 'OK'; }
+    if (!raw || !/^[0-9A-F]+$/.test(k)) return null;
+    const b = pairs(k);
+    if (sh === '200') return b[1] === 0xC0 && (b[0] === 1 || b[0] === 0x11) ? (0x200 + b[0]).toString(16) + '00D00003400701' : 'NO DATA';
+    if (b[0] === 0xA0 || b[0] === 0xA3) { if (b[0] === 0xA0) rs = 0; return '300A10F8AFF4AFF'; }
+    if (b[0] === 0xA8) return '300A8';
+    if (b[0] >> 4 === 0xB) return 'NO DATA';
+    const q = b.slice(3), rep = q[0] === 0x10 ? [0x50, 0x89] : q[0] === 0x21 && G[q[1]] ? [0x61, q[1], ...G[q[1]]().flat()] : [0x7F, q[0], 0x31];
+    const d = [0, rep.length, ...rep], out = ['300' + hxs([0xB0 | ((b[0] + 1) & 15)])];
+    for (let i = 0; i < d.length; i += 7) { out.push('300' + hxs([(i + 7 >= d.length ? 0x10 : 0x20) | rs, ...d.slice(i, i + 7)])); rs = (rs + 1) & 15; }
+    return out.join('\r');
+  };
+}
 function demoLink() {
   let cleared = false;
-  const vin = [...'Z8NTANZ51DEMO0001'].map(c => c.charCodeAt(0));
+  const DSL = CAR.diesel, vag = DSL ? vagSim() : null;
+  const vin = [...(DSL ? 'WVGZZZ7LZDEM00001' : 'Z8NTANZ51DEMO0001')].map(c => c.charCodeAt(0));
   const R = {
     'ATZ': 'ELM327 v2.3', 'ATRV': '14.2V', 'ATDPN': 'A6',
     '0100': () => 'SEARCHING...\r' + isoTp('7E8', [0x41,0x00,0xBF,0xBF,0xA8,0x13]) + '\r' + isoTp('7E9', [0x41,0x00,0x98,0x18,0x00,0x01]),
@@ -979,13 +1121,29 @@ function demoLink() {
   R['013C'] = () => enc(0x3C, w2((420 + sim().spd * 5 + 40) * 10));
   R['0146'] = () => enc(0x46, [32]);
   R['0142'] = () => enc(0x42, w2(14200));
+  if (DSL) {
+    const mask = L => { const b = [0, 0, 0, 0]; L.forEach(p => { const i = (p - 1) % 32; b[i >> 3] |= 128 >> (i & 7); }); return b; };
+    for (const k in R) if (/^06/.test(k) || /^01(06|07|08|09|0E|11|3C|46|42)$/.test(k) || /^020[36789]00$/.test(k) || k === '021100') R[k] = 'NO DATA';
+    R['0100'] = () => 'SEARCHING...\r' + isoTp('7E8', [0x41, 0x00, ...mask([1, 4, 5, 0x0B, 0x0C, 0x0D, 0x0F, 0x10, 0x20])]);
+    R['0120'] = () => enc(0x20, mask([0x21, 0x2F, 0x31, 0x40])); R['0140'] = () => enc(0x40, mask([0x42]));
+    R['0101'] = () => isoTp('7E8', cleared ? [0x41, 0x01, 0x00, 0x0E, 0x88, 0x88] : [0x41, 0x01, 0x81, 0x0E, 0x88, 0x00]);
+    R['03'] = () => isoTp('7E8', cleared ? [0x43, 0x00] : [0x43, 0x01, 0x02, 0x69]);
+    R['07'] = () => isoTp('7E8', cleared ? [0x47, 0x00] : [0x47, 0x01, 0x04, 0x01]);
+    R['0A'] = 'NO DATA';
+    R['04'] = () => { cleared = true; return isoTp('7E8', [0x44]); };
+    R['020200'] = () => cleared ? 'NO DATA' : isoTp('7E8', [0x42, 0x02, 0x00, 0x02, 0x69]);
+    R['010B'] = () => enc(0x0B, [Math.round(100 + sim().load)]);
+    R['0142'] = () => enc(0x42, w2(14100));
+  }
   return {
     name: 'демо-машина',
     async open() { await sleep(400); },
     async send(c) {
       await sleep(80 + Math.random() * 180);
       const k = c.toUpperCase().replace(/\s/g, '');
-      let r = R[k];
+      let r = vag && vag(k);
+      if (r != null) return r + '\r\r>';
+      r = R[k];
       if (typeof r === 'function') r = r();
       else if (Array.isArray(r)) r = cleared ? 'NO DATA' : isoTp('7E8', [0x42, parseInt(k.slice(2, 4), 16), 0x00, ...r]);
       if (r === undefined) r = 'OK';
@@ -1049,9 +1207,9 @@ function dtcs(m) {
 function ecuName(h) {
   h = h.toUpperCase();
   if (h === 'ECU') return 'Двигатель';
-  if (h.length === 3) return ({'7E8': 'Двигатель', '7E9': 'Коробка (вариатор)'})[h] || 'Блок ' + h;
+  if (h.length === 3) return ({'7E8': 'Двигатель', '7E9': CAR.trans})[h] || 'Блок ' + h;
   const k = h.slice(-2);
-  return k === '10' ? 'Двигатель' : k === '18' ? 'Коробка (вариатор)' : 'Блок ' + h;
+  return k === '10' ? 'Двигатель' : k === '18' ? CAR.trans : 'Блок ' + h;
 }
 
 const FS = {1: 'прогрев, без обратной связи', 2: 'нормальный режим', 4: 'нагрузка, без обратной связи', 8: 'аварийный, без обратной связи', 16: 'с неисправностью датчика'};
@@ -1086,6 +1244,12 @@ async function initElm() {
 
 const PROTO = {1:'J1850 PWM',2:'J1850 VPW',3:'ISO 9141',4:'KWP2000',5:'KWP2000 fast',6:'CAN 11 бит, 500k',7:'CAN 29 бит, 500k',8:'CAN 11 бит, 250k',9:'CAN 29 бит, 250k'};
 
+async function readVin() {
+  const vm = msgs(await cmd('0902', 6000)).filter(m => m.b[0] === 0x49);
+  if (can) return vm[0] ? String.fromCharCode(...vm[0].b.slice(3)).replace(/[^A-Z0-9]/gi, '') : '';
+  return String.fromCharCode(...vm.flatMap(m => m.b.slice(3))).replace(/[^A-Z0-9]/gi, '');
+}
+
 async function scan() {
   const r = {t: Date.now(), demo, vin: '', volt: '', proto: PROTO[proto] || '', ecus: {}};
   const E = h => r.ecus[h] || (r.ecus[h] = {name: ecuName(h), mil: null, codes: [], ff: null});
@@ -1098,9 +1262,7 @@ async function scan() {
     if (ecuName(m.h) === 'Двигатель' && m.b.length >= 6) r.ready = parseReady(m.b.slice(2, 6));
   }
   setMsg('Номер кузова (VIN)…'); prog(28);
-  const vm = msgs(await cmd('0902', 6000)).filter(m => m.b[0] === 0x49);
-  if (can) { const m = vm[0]; if (m) r.vin = String.fromCharCode(...m.b.slice(3)).replace(/[^A-Z0-9]/gi, ''); }
-  else r.vin = String.fromCharCode(...vm.flatMap(m => m.b.slice(3))).replace(/[^A-Z0-9]/gi, '');
+  r.vin = await readVin();
   setMsg('Пробег…'); prog(34);
   r.odo = await readOdoRaw();
   { const m = msgs(await cmd('012F')).find(x => x.b[0] === 0x41 && x.b[1] === 0x2F && x.b.length >= 3); r.fuelPct = m ? Math.round(m.b[2] * 1000 / 255) / 10 : null; }
@@ -1137,6 +1299,8 @@ async function scan() {
 function parseReady([A, B, C, D]) {
   const out = [];
   [['Пропуски зажигания', 0], ['Топливная система', 1], ['Прочие узлы', 2]].forEach(([n, i]) => { if (B >> i & 1) out.push({n, ok: !(B >> (i + 4) & 1)}); });
+  if (B & 8) [['Катализатор', 0], ['Катализатор NOx', 1], ['Наддув', 3], ['Датчики выхлопа', 5], ['Сажевый фильтр', 6], ['EGR', 7]]
+    .forEach(([n, i]) => { if (C >> i & 1) out.push({n, ok: !(D >> i & 1)}); });
   if (!(B & 8)) [['Катализатор', 0], ['Подогрев катализатора', 1], ['Пары бензина', 2], ['Вторичный воздух', 3], ['Кондиционер', 4], ['Датчики кислорода', 5], ['Подогрев датчиков кислорода', 6], ['EGR и фазы ГРМ', 7]]
     .forEach(([n, i]) => { if (C >> i & 1) out.push({n, ok: !(D >> i & 1)}); });
   return out;
@@ -1171,9 +1335,8 @@ async function readM6() {
 }
 
 /* ---------- История ---------- */
-const KEY = 'murano.checks.v1';
-function loadH() { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { return []; } }
-function saveH(h) { try { localStorage.setItem(KEY, JSON.stringify(h.slice(0, 50))); } catch (e) {} }
+function loadH() { try { return JSON.parse(localStorage.getItem(K('checks.v1')) || '[]'); } catch (e) { return []; } }
+function saveH(h) { try { localStorage.setItem(K('checks.v1'), JSON.stringify(h.slice(0, 50))); } catch (e) {} }
 const allCodes = r => Object.values(r.ecus).flatMap(e => e.codes.map(c => c.code));
 
 /* ---------- Отрисовка ---------- */
@@ -1241,7 +1404,7 @@ function setChip() {
   $('bConnect').hidden = $('bDemo').hidden = !!link;
   $('bScan').hidden = $('bOff').hidden = !link;
   $('clearRow').hidden = !link || !curN;
-  tripUi();
+  tripUi(); injUi();
   for (const id of ['bScan', 'bClear', 'bOff', 'bConnect', 'bDemo']) $(id).disabled = busy;
 }
 
@@ -1284,7 +1447,8 @@ function render(r, fresh) {
     $('gLbl').textContent = 'Проверки ещё не было';
     $('when').textContent = 'проверок не было';
     tiles(null, false); $('codes').innerHTML = ''; renderMon(null);
-    $('codesSub').textContent = 'Здесь появятся ошибки двигателя и вариатора с расшифровкой';
+    $('codesSub').textContent = 'Здесь появятся ошибки двигателя и ' + CAR.transGen + ' с расшифровкой';
+    $('title').textContent = 'Подключите адаптер и проверьте машину';
     return;
   }
   const ecus = Object.values(r.ecus);
@@ -1364,7 +1528,7 @@ function renderMon(r) {
   if (groups) {
     h += groups;
     const cat = [0x21, 0x22].map(m => midStat(r.m6, m)).filter(Boolean);
-    if (cat.some(c => c.u >= 0.6)) h += '<p class="mnote">Катализатор использует больше половины запаса. На VQ35DE это повод осмотреть его эндоскопом: крошка может попадать в цилиндры</p>';
+    if (cat.some(c => c.u >= 0.6)) h += '<p class="mnote">Катализатор использует больше половины запаса. ' + (CID === 'murano' ? 'На VQ35DE это повод осмотреть его эндоскопом: крошка может попадать в цилиндры' : 'Попросите осмотреть его при ближайшем визите в сервис') + '</p>';
   }
   const cyl = [1, 2, 3, 4, 5, 6].map(n => {
     const t = (r.m6 || []).find(x => x.mid === 0xA1 + n && x.tid === 0x0B);
@@ -1443,6 +1607,7 @@ async function start(isDemo) {
     await l.open(lost);
     link = l;
     await initElm();
+    if (!isDemo) await detectCar();
     busy = false; setChip();
     await runScan();
   } catch (e) {
@@ -1491,8 +1656,23 @@ $('bCopy').addEventListener('click', async () => {
 });
 
 /* ---------- Обслуживание ---------- */
-const SKEY = 'murano.service.v1';
-const ITEMS = [
+const ITEMS_T = [
+  ['oil', 'Масло в двигателе и фильтр', 10000, 12, 'Только с допуском VW 506.01 или 507.00: обычное дизельное масло быстро изнашивает кулачки насос-форсунок.'],
+  ['fuelf', 'Топливный фильтр', 30000, 24, 'Для насос-форсунок чистота топлива важнее всего. Зимой сливать отстой.'],
+  ['atf', 'Масло в АКПП', 60000, 48, 'Менять с фильтром, уровень выставлять по температуре.'],
+  ['air', 'Воздушный фильтр двигателя', 30000, 24, 'Если много пыли, менять чаще.'],
+  ['cabin', 'Фильтр салона', 15000, 12, 'Угольный лучше задерживает запахи.'],
+  ['brake', 'Тормозная жидкость', 40000, 24, 'DOT 4. Со временем набирает влагу, поэтому меняется по сроку.'],
+  ['coolant', 'Антифриз', 90000, 60, 'С допуском VW, цвета не смешивать.'],
+  ['transfer', 'Масло в раздаточной коробке', 60000, 48, ''],
+  ['diffs', 'Масло в переднем и заднем редукторах', 60000, 48, ''],
+  ['psf', 'Жидкость гидроусилителя руля', 60000, 48, 'Гул насоса при повороте руля — повод проверить раньше.'],
+  ['glow', 'Проверка свечей накаливания', 0, 12, 'Каждую осень, до морозов.'],
+  ['cardan', 'Осмотр подвесного подшипника кардана', 30000, 24, 'Слабое место Touareg: гул и вибрация под полом при разгоне.'],
+  ['chassis', 'Осмотр тормозов и подвески', 15000, 12, 'Если пневмоподвеска, смотреть, не проседает ли за ночь.'],
+  ['battery', 'Проверка аккумулятора и зарядки', 0, 12, 'Каждую осень перед морозами. В норме 12,5 В заглушённым и 13,8–14,6 В заведённым.']
+];
+const ITEMS_M = [
   ['oil', 'Масло в двигателе и фильтр', 7500, 6, '5W-30, около 4,5–5 литров с фильтром. В городе и на морозе лучше не тянуть дольше 7 500 км.'],
   ['cvt', 'Масло в вариаторе и фильтр', 40000, 0, 'Только Nissan NS-2. После замены сбросить счётчик износа масла. Вариатор — главный узел, который надо беречь.'],
   ['plugs', 'Свечи зажигания', 100000, 72, 'Иридиевые. Задние свечи стоят под впускным коллектором, его снимают.'],
@@ -1507,18 +1687,20 @@ const ITEMS = [
   ['chassis', 'Осмотр тормозов и подвески', 15000, 12, 'Стук справа: проверить ступичный подшипник, датчик ABS и рычаги.'],
   ['battery', 'Проверка аккумулятора и зарядки', 0, 12, 'Каждую осень перед морозами. В норме 12,5 В заглушённым и 13,8–14,6 В заведённым.']
 ];
+let ITEMS;
+perCar(() => { ITEMS = CID === 'touareg' ? ITEMS_T : ITEMS_M; });
 const SEED = {odo: [], items: {}, docs: {}, log: [], custom: []};
 let S = null;
 function loadS() {
   let v = null;
-  try { v = JSON.parse(localStorage.getItem(SKEY) || 'null'); } catch (e) {}
-  v = v || JSON.parse(JSON.stringify(SEED));
-  for (const k of ['odo', 'log', 'custom', 'fuel', 'exp', 'tires', 'insp', 'prices', 'files']) if (!Array.isArray(v[k])) v[k] = [];
+  try { v = JSON.parse(localStorage.getItem(K('service.v1')) || 'null'); } catch (e) {}
+  v = v || (CID === 'murano' ? JSON.parse(JSON.stringify(SEED)) : {});
+  for (const k of ['odo', 'log', 'custom', 'fuel', 'exp', 'tires', 'insp', 'prices', 'files', 'ret']) if (!Array.isArray(v[k])) v[k] = [];
   for (const k of ['items', 'docs', 'seas']) if (!v[k] || typeof v[k] !== 'object') v[k] = {};
   return v;
 }
-function saveS() { try { localStorage.setItem(SKEY, JSON.stringify(S)); } catch (e) {} }
-S = loadS();
+function saveS() { try { localStorage.setItem(K('service.v1'), JSON.stringify(S)); } catch (e) {} }
+perCar(() => { S = loadS(); });
 
 const DAY = 864e5;
 const pd = s => { if (!s) return null; const [y, m, d] = String(s).split('-').map(Number); return y ? new Date(y, m - 1, d) : null; };
@@ -1585,7 +1767,7 @@ function docs() {
   else if (m <= 10) tt = 'Зимние шины обязательны с 1 декабря. Запишитесь на шиномонтаж заранее.';
   else { tt = 'До 1 декабря нужно поставить зимние шины'; ts = 'soon'; }
   out.push({id: 'tires', name: 'Сезонные шины', st: ts, txt: tt});
-  out.push({id: 'tax', name: 'Транспортный налог', st: 'info', txt: 'Платится до 1 декабря за прошлый год. Сумма зависит от региона и мощности (у вас 249 л.с.). Проверьте на Госуслугах, нет ли долга.'});
+  out.push({id: 'tax', name: 'Транспортный налог', st: 'info', txt: 'Платится до 1 декабря за прошлый год. Сумма зависит от региона и мощности (' + CAR.tax + '). Проверьте на Госуслугах, нет ли долга.'});
   return out;
 }
 
@@ -1596,6 +1778,14 @@ const HELP = {
     '«Выполнено» сразу записывает работу на текущем пробеге и сегодняшней дате. Поправить запись или добавить стоимость можно в журнале ниже.',
     'Сверху самое срочное. «Просрочено»: прошёл срок по пробегу или по времени. «Скоро»: до замены меньше 1 000 км (у длинных интервалов меньше 15%) или меньше месяца. «В норме»: до замены ещё далеко. «Нет данных»: неизвестно, когда делали. Отметьте такую работу, и приложение начнёт считать сроки.',
     'Интервалы рассчитаны на тяжёлые условия: город, пробки, зима. Свой интервал и цену можно задать кнопкой «Изменить».']],
+  inj: () => ['Отклонение подачи', [
+    'Блок сам подправляет подачу каждому цилиндру, чтобы мотор работал ровно. Чем дальше полоска от нуля, тем сильнее приходится подправлять эту насос-форсунку.',
+    'Измеряйте на холостых, когда мотор прогрет выше 80 °C. До 1 мг/ход обычно спокойно, от 1 до 2,8 стоит проверить, выше 2,8 искать причину: форсунка, жгут, компрессия, кулачок распредвала. Это ориентиры диагностов, а не заводская норма.',
+    'Приложение только читает и ничего в блок не записывает. Подачу по цилиндрам блок подстраивает сам, а после замены насос-форсунки механик выставляет её зазор регулировочным винтом по руководству к вашему мотору.']],
+  ret: () => ['Обратка', [
+    'У насос-форсунок обратка общая на весь ряд, и датчика давления на ней нет. Поэтому через разъём её не прочитать, как и слив каждой форсунки отдельно.',
+    'Давление меряют манометром: на тандемном насосе есть пробка с резьбой 12×1,5. По опыту владельцев 2.5 TDI на 1 500 об/мин бывает от 6,5 до 10 бар. Заводское значение сверяйте по руководству.',
+    'Если подача низкая, сначала смотрят топливный фильтр и подсос воздуха, потом насос.']],
   fuel: () => ['Заправки', [fuelSubTxt.replace(/\.?$/, '.'), 'Вам нужно только задать цену литра и менять её, когда цена на заправке изменилась. Чек можно сфотографировать сканером: литры и сумма возьмутся из чека.']]
 };
 function openHelp(k, from) {
@@ -1851,7 +2041,7 @@ $('bOdo').addEventListener('click', () => openM('odo'));
 $('bAddItem').addEventListener('click', () => openM('add'));
 $('bAddLog').addEventListener('click', () => openM('log'));
 $('bBackup').addEventListener('click', async () => {
-  const data = JSON.stringify({app: 'murano', v: 1, service: S, checks: loadH()});
+  const data = JSON.stringify({app: 'murano', v: 1, car: CID, service: S, checks: loadH(), inj: loadJ()});
   try { await navigator.clipboard.writeText(data); $('bBackup').textContent = 'Скопировано'; }
   catch (e) { $('restoreTxt').value = data; $('bBackup').textContent = 'Скопируйте текст из поля ниже'; }
   setTimeout(() => { $('bBackup').textContent = 'Скопировать данные'; }, 3000);
@@ -1860,6 +2050,8 @@ $('bRestore').addEventListener('click', () => {
   let d = null;
   try { d = JSON.parse($('restoreTxt').value); } catch (e) {}
   if (!d || d.app !== 'murano' || !d.service) { toast('Это не похоже на копию данных приложения', null); return; }
+  if (busy && (d.car || 'murano') !== CID) { toast('Сначала дождитесь конца проверки', null); return; }
+  setCar(d.car || 'murano');
   const prev = JSON.stringify(S);
   let lost = 0;
   if (!ASSETS) {
@@ -1867,10 +2059,11 @@ $('bRestore').addEventListener('click', () => {
     d.service.files = (d.service.files || []).filter(f => keep(f.ref));
     for (const k of ['log', 'fuel', 'exp']) (d.service[k] || []).forEach(x => { if (x.photos) { x.photos = x.photos.filter(keep); if (!x.photos.length) delete x.photos; } });
   }
-  try { localStorage.setItem(SKEY, JSON.stringify(d.service)); } catch (e) {}
+  try { localStorage.setItem(K('service.v1'), JSON.stringify(d.service)); } catch (e) {}
   S = loadS();
   if (S.odo.length === 0 && d.service.odo) S = Object.assign(loadS(), d.service);
   if (Array.isArray(d.checks)) { saveH(d.checks); renderHist(); }
+  if (Array.isArray(d.inj)) saveJ(d.inj);
   saveS(); renderSvc(); $('restoreTxt').value = '';
   toast(lost ? 'Данные восстановлены. Фото и файлы из версии в Claude не переносятся, добавьте их заново: ' + lost : 'Данные восстановлены', prev);
 });
@@ -1878,7 +2071,7 @@ $('bRestore').addEventListener('click', () => {
 /* Вкладки */
 
 /* ---------- Поездка ---------- */
-const TKEY = 'murano.trips.v1', HKEY = 'murano.hud.v1', VKEY = 'murano.voice.v1';
+const HKEY = 'murano.hud.v1', VKEY = 'murano.voice.v1';
 const hx2 = n => n.toString(16).toUpperCase().padStart(2, '0');
 const trimF = b => (b[0] - 128) * 100 / 128;
 const LP = {
@@ -1889,6 +2082,8 @@ const LP = {
   '11': ['Дроссель', b => Math.round(b[0] * 100 / 255), '%', 0],
   '05': ['Мотор', b => b[0] - 40, '°C', 0],
   '0F': ['Воздух на впуске', b => b[0] - 40, '°C', 0],
+  '0B': ['Давление на впуске', b => b[0], 'кПа', 0],
+  '5E': ['Подача топлива', b => (b[0] * 256 + b[1]) / 20, 'л/ч', 1],
   '0E': ['Угол опережения', b => b[0] / 2 - 64, '°', 1],
   '06': ['Коррекция ряд 1, краткая', trimF, '%', 1],
   '07': ['Коррекция ряд 1, долгая', trimF, '%', 1],
@@ -1899,14 +2094,14 @@ const LP = {
   '46': ['Снаружи', b => b[0] - 40, '°C', 0],
   '42': ['Напряжение блока', b => (b[0] * 256 + b[1]) / 1000, 'В', 1]
 };
-const FAST = ['0C', '0D', '10'], SLOW = ['04', '11', '05', '06', '07', '08', '09', '0F', '0E', '2F', '3C', '46', '42'];
+const FAST = ['0C', '0D', '10'], SLOW = ['04', '11', '05', '0B', '5E', '06', '07', '08', '09', '0F', '0E', '2F', '3C', '46', '42'];
 const fx = (v, d) => (d ? v.toFixed(d) : String(Math.round(v))).replace('.', ',').replace('-', '−');
 let live = null, wl = null, hudCfg = {x: false, y: false}, hudTimer = 0;
 let trips = [];
-try { trips = JSON.parse(localStorage.getItem(TKEY) || '[]'); } catch (e) { trips = []; }
+perCar(() => { try { trips = JSON.parse(localStorage.getItem(K('trips.v1')) || '[]'); } catch (e) { trips = []; } });
 try { hudCfg = Object.assign(hudCfg, JSON.parse(localStorage.getItem(HKEY) || '{}')); } catch (e) {}
 try { $('voiceOn').checked = localStorage.getItem(VKEY) === '1'; } catch (e) {}
-function saveT() { try { localStorage.setItem(TKEY, JSON.stringify(trips.slice(0, 30))); } catch (e) {} }
+function saveT() { try { localStorage.setItem(K('trips.v1'), JSON.stringify(trips.slice(0, 30))); } catch (e) {} }
 
 async function wake(on) {
   try {
@@ -1950,8 +2145,8 @@ async function liveLoop(L) {
 }
 function fuelNow(v) {
   const maf = v['10'], spd = v['0D'] || 0;
-  if (maf == null) return null;
-  const lph = maf / 14.7 / 745 * 3600 * FK;
+  if (CAR.diesel ? v['5E'] == null : maf == null) return null;
+  const lph = CAR.diesel ? v['5E'] : maf / 14.7 / 745 * 3600 * FK;
   return spd > 5 ? {v: lph / spd * 100, u: 'л/100'} : {v: lph, u: 'л/ч'};
 }
 function liveAlert(L) {
@@ -1969,7 +2164,8 @@ function tick(L) {
   if (dt > 5) dt = 0;
   const spd = v['0D'] || 0, rpm = v['0C'] || 0, T = L.trip;
   T.dist += spd * dt / 3600;
-  if (v['10'] != null) T.fuel += v['10'] / 14.7 / 745 * dt;
+  if (CAR.diesel) { if (v['5E'] != null) T.fuel += v['5E'] * dt / 3600; }
+  else if (v['10'] != null) T.fuel += v['10'] / 14.7 / 745 * dt;
   if (spd < 1 && rpm > 300) T.idle += dt;
   if (spd >= 1) T.move += dt;
   T.maxSpd = Math.max(T.maxSpd, spd);
@@ -2128,22 +2324,22 @@ function chartSvg(svg, P, series, unit) {
   const ro = new ResizeObserver(draw); ro.observe(svg);
 }
 function tripReport(T) {
-  const dur = (T.t1 - T.t0) / 1000, cons = T.dist >= 0.5 ? T.fuel * FK / T.dist * 100 : null;
+  const dur = (T.t1 - T.t0) / 1000, cons = T.dist >= 0.5 && T.fuel > 0 ? T.fuel * FK / T.dist * 100 : null;
   const F = [['Время в пути', durT(dur)], ['Расстояние', fx(T.dist, 1) + ' км'], ['Расход', cons != null ? fx(cons, 1) + ' л/100 км' : '—'],
     ['Средняя в движении', T.move > 30 ? fx(T.dist / (T.move / 3600), 0) + ' км/ч' : '—'], ['Максимальная', fx(T.maxSpd) + ' км/ч'], ['Мотор максимум', T.maxCool != null ? T.maxCool + ' °C' : '—'],
-    ['На холостых', mins(T.idle) + ' мин'], ['Бензин', fx(T.fuel * FK, 1) + ' л']];
+    ['На холостых', mins(T.idle) + ' мин'], [CAR.fuel, T.fuel > 0 ? fx(T.fuel * FK, 1) + ' л' : '—']];
   return '<div class="tsum">' + F.map(([k, v]) => '<div>' + k + '<b>' + v + '</b></div>').join('') + '</div>' +
-    '<p class="tiny">' + (FK !== 1 ? 'Расход и бензин расчётные, поправлены по вашим заправкам' : 'Расход и бензин расчётные, по датчику расхода воздуха, погрешность около 10%. Станут точнее после нескольких заправок до полного бака') + '</p>' +
+    '<p class="tiny">' + (CAR.diesel ? (T.fuel > 0 ? 'Расход по данным блока двигателя' : 'Мгновенный расход этот мотор не отдаёт, расход считается по заправкам') : FK !== 1 ? 'Расход и бензин расчётные, поправлены по вашим заправкам' : 'Расход и бензин расчётные, по датчику расхода воздуха, погрешность около 10%. Станут точнее после нескольких заправок до полного бака') + '</p>' +
     tripNotes(T).map(([c, t]) => '<p class="tnote"><span class="dt" style="--c:var(--' + c + ')"></span>' + esc(t) + '</p>').join('') +
     '<div class="ch big"><h4>Скорость, км/ч</h4><svg data-ch="spd"></svg></div>' +
     '<div class="ch"><h4>Температура мотора, °C</h4><svg data-ch="cool"></svg></div>' +
-    '<div class="ch"><h4>Долгие коррекции топлива, %<i><span class="dt" style="--c:var(--neon)"></span>ряд 1</i><i><span class="dt" style="--c:var(--sec)"></span>ряд 2</i></h4><svg data-ch="trim"></svg></div>' +
+    (CAR.diesel ? '' : '<div class="ch"><h4>Долгие коррекции топлива, %<i><span class="dt" style="--c:var(--neon)"></span>ряд 1</i><i><span class="dt" style="--c:var(--sec)"></span>ряд 2</i></h4><svg data-ch="trim"></svg></div>') +
     '<div class="row"><button class="ghost sm" data-tdel="' + esc(T.id) + '">Удалить поездку</button></div>';
 }
 function renderTrips(openId) {
   $('tripsSub').textContent = trips.length ? 'Последние ' + trips.length + '. Нажмите на поездку, чтобы открыть отчёт с графиками' : 'Пока нет. Начните поездку, и после остановки здесь появится отчёт';
   $('tripList').innerHTML = trips.map(T => {
-    const d = new Date(T.t0), cons = T.dist >= 0.5 ? fx(T.fuel * FK / T.dist * 100, 1) + ' л/100' : '';
+    const d = new Date(T.t0), cons = T.dist >= 0.5 && T.fuel > 0 ? fx(T.fuel * FK / T.dist * 100, 1) + ' л/100' : '';
     return '<details class="trip" data-tid="' + esc(T.id) + '"' + (T.id === openId ? ' open' : '') + '><summary>' +
       esc(d.toLocaleDateString('ru-RU', {day: 'numeric', month: 'long'}) + ', ' + d.toLocaleTimeString('ru-RU', {hour: '2-digit', minute: '2-digit'})) + (T.demo ? ' · демо' : '') +
       '<span>' + durT((T.t1 - T.t0) / 1000) + ' · ' + fx(T.dist, 1) + ' км' + (cons ? ' · ' + cons : '') + '</span></summary><div class="trep"></div></details>';
@@ -2158,7 +2354,7 @@ function fillTrip(det) {
   box.innerHTML = tripReport(T);
   chartSvg(box.querySelector('[data-ch=spd]'), T.pts, [{i: 1, c: 'var(--neon)'}]);
   chartSvg(box.querySelector('[data-ch=cool]'), T.pts, [{i: 3, c: 'var(--neon)'}]);
-  chartSvg(box.querySelector('[data-ch=trim]'), T.pts, [{i: 5, c: 'var(--sec)', w: 1.5}, {i: 4, c: 'var(--neon)'}]);
+  if (box.querySelector('[data-ch=trim]')) chartSvg(box.querySelector('[data-ch=trim]'), T.pts, [{i: 5, c: 'var(--sec)', w: 1.5}, {i: 4, c: 'var(--neon)'}]);
 }
 $('tripList').addEventListener('toggle', e => { if (e.target.open) fillTrip(e.target); }, true);
 $('tripList').addEventListener('click', e => {
@@ -2186,10 +2382,10 @@ renderLive(null);
 let curView = null, svSub = 'work';
 const SVG = {work: 'work', log: 'work', money: 'money', fuel: 'money', exp: 'money', insp: 'insp', tires: 'insp', seas: 'insp', docs: 'docs'};
 function route() {
-  const h = location.hash, v = /^#service/.test(h) ? 'svc' : h === '#trip' ? 'trip' : h === '#diag' ? 'diag' : 'today';
-  $('vToday').hidden = v !== 'today'; $('vDiag').hidden = v !== 'diag'; $('vSvc').hidden = v !== 'svc'; $('vTrip').hidden = v !== 'trip';
+  const h = location.hash, v = /^#service/.test(h) ? 'svc' : h === '#inj' && CAR.inj ? 'inj' : h === '#trip' ? 'trip' : h === '#diag' ? 'diag' : 'today';
+  $('vToday').hidden = v !== 'today'; $('vDiag').hidden = v !== 'diag'; $('vSvc').hidden = v !== 'svc'; $('vTrip').hidden = v !== 'trip'; $('vInj').hidden = v !== 'inj';
   if (v === 'today') { try { renderToday(); } catch (e) { log('✕', 'Сводка: ' + e.message); } }
-  $('pageT').textContent = ({today: 'Сводка', diag: 'Диагностика', trip: 'Поездка', svc: 'Обслуживание'})[v];
+  $('pageT').textContent = ({today: 'Сводка', diag: 'Диагностика', trip: 'Поездка', svc: 'Обслуживание', inj: 'Форсунки'})[v];
   $('back').hidden = v === 'today'; $('logo').hidden = v !== 'today';
   if (curView && curView !== v) scrollTo(0, 0);
   curView = v;
@@ -2202,6 +2398,7 @@ function route() {
     if (card) requestAnimationFrame(() => $(card).scrollIntoView({block: 'start'}));
   }
   if (v === 'trip') { tripUi(); renderTrips(); }
+  if (v === 'inj') renderInj();
   if (v === 'diag') { try { renderHealth(); } catch (e) {} }
 }
 addEventListener('hashchange', route);
@@ -2209,7 +2406,8 @@ addEventListener('hashchange', route);
 /* ---------- Заправки, расходы, осмотр, шины, сезон ---------- */
 const numD = v => { const n = parseFloat(String(v || '').replace(',', '.').replace(/[^\d.]/g, '')); return isNaN(n) ? null : n; };
 const rub = n => nf(n) + ' ₽';
-const TANK0 = 82, CONS0 = 13;
+let TANK0, CONS0;
+perCar(() => { TANK0 = CAR.tank; CONS0 = CAR.cons; });
 function priceAt(d) { const p = S.prices.filter(x => x.d <= (d || '9999')).sort((a, b) => a.d.localeCompare(b.d)); return p.length ? p[p.length - 1].v : null; }
 function fuelStats() {
   const F = S.fuel.slice().sort((a, b) => a.d.localeCompare(b.d) || (a.km || 0) - (b.km || 0) || (a.t || 0) - (b.t || 0));
@@ -2239,9 +2437,9 @@ function updFK() {
 function consRef() {
   const st = fuelStats();
   if (st.avg) return {v: st.avg, src: 'по заправкам'};
-  const tr = trips.filter(t => !t.demo && t.dist >= 3), dist = tr.reduce((s, t) => s + t.dist, 0);
+  const tr = trips.filter(t => !t.demo && t.dist >= 3 && t.fuel > 0), dist = tr.reduce((s, t) => s + t.dist, 0);
   if (dist >= 30) return {v: tr.reduce((s, t) => s + t.fuel, 0) / dist * 100 * FK, src: 'по поездкам'};
-  return {v: CONS0, src: 'типичный для Murano 3.5'};
+  return {v: CONS0, src: CAR.consSrc};
 }
 // заправка по уровню в баке: сравнивает с прошлым подключением и учитывает, сколько сожгли в пути
 function checkRefuel(pct) {
@@ -2268,7 +2466,7 @@ function checkRefuel(pct) {
 
 function allExp() {
   const out = [];
-  S.fuel.forEach(f => { if (f.sum) out.push({d: f.d, cat: 'Бензин', sum: f.sum}); });
+  S.fuel.forEach(f => { if (f.sum) out.push({d: f.d, cat: CAR.fuel, sum: f.sum}); });
   S.log.forEach(x => { if (x.cost) out.push({d: x.d, cat: 'Обслуживание и ремонт', sum: x.cost}); });
   S.exp.forEach(x => { if (x.sum) out.push({d: x.d, cat: x.cat, sum: x.sum}); });
   return out;
@@ -2280,7 +2478,10 @@ function bars(rows, accIdx) {
   return rows.map((r, i) => '<div class="brow"><span>' + esc(r[0]) + '</span><div class="btrack"><i' + (i === accIdx ? ' class="acc"' : '') + ' style="width:' + (r[1] ? Math.max(2, r[1] / mx * 100) : 0) + '%"></i></div><b>' + rub(r[1]) + '</b></div>').join('');
 }
 
-const INSP = [
+const INSP_T = {coolant: ['Уровень антифриза', 'На холодном моторе, между MIN и MAX'], noise: ['Стуки и посторонние звуки', 'Подвеска на неровностях, гул подвесного подшипника кардана при разгоне'],
+  leaks: ['Подтёки под машиной', 'Масло, антифриз, солярка, жидкость ГУР'], belt: ['Топливо под капотом', 'Нет запаха солярки и подтёков у фильтра и тандемного насоса']};
+let INSP;
+const INSP_M = [
   ['coolant', 'Уровень антифриза', 'На холодном моторе, между MIN и MAX. Была течь, смотрите внимательно'],
   ['oil', 'Уровень масла в моторе', 'Щупом, на ровном месте, через 5 минут после остановки'],
   ['brake', 'Тормозная жидкость', 'Уровень в бачке между MIN и MAX'],
@@ -2294,6 +2495,7 @@ const INSP = [
   ['battery', 'Аккумулятор', 'Клеммы без окислов, надёжно закреплён'],
   ['belt', 'Приводной ремень', 'Без трещин, не свистит на холодную']
 ];
+perCar(() => { INSP = CID === 'touareg' ? INSP_M.map(x => INSP_T[x[0]] ? [x[0], ...INSP_T[x[0]]] : x) : INSP_M; });
 let IDR = {};
 const TT = {sw: 'Зимние шипованные', wn: 'Зимние без шипов', su: 'Летние', as: 'Всесезонные'};
 function tireWarn(t) {
@@ -2311,12 +2513,17 @@ function tireWarn(t) {
 }
 const tireKm = t => (t.km || 0) + (t.onCar && t.mountedKm != null && curKm() != null ? Math.max(0, curKm() - t.mountedKm) : 0);
 
-const SEAS = {
+let SEAS;
+const SEAS_M = {
   winter: ['Зимняя резина до 1 декабря', 'Антифриз: уровень и температура замерзания не выше −35 °C', 'Аккумулятор: проверка нагрузочной вилкой', 'Незамерзающая омывайка', 'Зимние щётки стеклоочистителя',
     'Свежее масло в моторе перед холодами', 'Печка и термостат: мотор прогревается до 85–90 °C', 'Силиконовая смазка на уплотнители дверей', 'Размораживатель замков носить с собой, не в машине', 'В мороз первые минуты ехать без резких разгонов, пока прогревается вариатор'],
   summer: ['Летняя резина: шипованные запрещены с 1 июня', 'Мойка днища и арок от реагентов', 'Промывка радиаторов мотора, кондиционера и вариатора', 'Кондиционер: проверка и заправка', 'Антифриз: уровень и нет ли течи',
     'Летняя омывайка', 'Тормоза после зимы: колодки и диски', 'Развал-схождение после смены резины', 'Щётки стеклоочистителя', 'Фильтр салона перед жарой']
 };
+perCar(() => {
+  const f = a => a.map(x => x.replace('пока прогревается вариатор', 'пока прогреваются мотор и АКПП').replace('кондиционера и вариатора', 'кондиционера и АКПП'));
+  SEAS = CID === 'touareg' ? {winter: f(SEAS_M.winter).concat('Зимнее дизтопливо в баке до первых морозов', 'Свечи накаливания: проверка всех цилиндров', 'Топливный фильтр: слить отстой'), summer: f(SEAS_M.summer)} : SEAS_M;
+});
 function seasKey(type) { const t = today(), m = t.getMonth() + 1, y = t.getFullYear(); return type + '-' + (type === 'winter' ? (m >= 8 ? y : y - 1) : (m <= 7 ? y : y + 1)); }
 
 function renderMore() {
@@ -2328,8 +2535,8 @@ function renderMore() {
   fuelSubTxt = 'Заправки добавляются сами, когда после подключения адаптера уровень в баке вырос. Литры считаются по уровню и пробегу с прошлого подключения, сумма по вашей цене литра' + (lv ? '. Сейчас ' + lv : '');
   const fMon = S.fuel.filter(f => f.d.slice(0, 7) === mY).reduce((s, f) => s + (f.sum || 0), 0);
   const cr = consRef();
-  $('fuelSum').innerHTML = [['Расход', (st.avg ? fx(st.avg, 1) : fx(cr.v, 1)) + ' л/100', st.avg ? 'по заправкам' : cr.src], ['Бензин в этом месяце', rub(fMon), ''],
-    ['Километр на бензине', pr ? fx(pr * (st.avg || cr.v) / 100, 1) + ' ₽' : '—', pr ? '' : 'задайте цену литра']]
+  $('fuelSum').innerHTML = [['Расход', (st.avg ? fx(st.avg, 1) : fx(cr.v, 1)) + ' л/100', st.avg ? 'по заправкам' : cr.src], [CAR.fuel + ' в этом месяце', rub(fMon), ''],
+    ['Километр на ' + CAR.per, pr ? fx(pr * (st.avg || cr.v) / 100, 1) + ' ₽' : '—', pr ? '' : 'задайте цену литра']]
     .map(([k, v, s]) => '<div>' + k + '<b>' + v + '</b>' + (s ? '<small>' + esc(s) + '</small>' : '') + '</div>').join('');
   $('fuelCal').textContent = FK !== 1 ? 'Расход в поездках поправлен по заправкам: датчики ' + (FK > 1 ? 'занижали' : 'завышали') + ' на ' + Math.round(Math.abs(FK - 1) * 100) + '%' : '';
   const segEnd = new Map(st.segs.map(sg => [sg.b.id, sg.cons]));
@@ -2384,6 +2591,8 @@ function renderMore() {
 
 /* окна для заправок, расходов и шин */
 const XM = {
+  ret: {f: ['date', 'pfeed', 'pret', 'note'], open() { $('smT').textContent = 'Давление топлива'; $('smSub').textContent = 'Манометром на прогретом моторе, при 1 500 об/мин'; setv('fDate', ymd(today())); setv('fPF', ''); setv('fPR', ''); setv('fNote', ''); },
+    save(id, v, err) { const pf = numD(v('fPF')), pr = numD(v('fPR')); if (pf == null && pr == null) return err('Укажите давление подачи или обратки.'); S.ret.push({id: 'r' + Date.now(), d: v('fDate') || ymd(today()), pf, pr, note: v('fNote')}); setTimeout(renderInj, 0); return 'Замер записан'; }},
   fuel: {f: ['date', 'km', 'cost', 'liters', 'full', 'note', 'files'], open() { $('smT').textContent = 'Заправка'; $('smSub').textContent = 'Можно указать только сумму или только литры, второе посчитается по цене'; setv('fDate', ymd(today())); setv('fKm', curKm()); $('fCostL').textContent = 'Сумма по чеку, ₽'; },
     save(id, v, err) { return saveFuel(null, v, err); }},
   fueledit: {f: ['date', 'km', 'cost', 'liters', 'full', 'note', 'files'], del: 1, open(id) { const f = S.fuel.find(x => x.id === id); resetPF(f.photos); $('smT').textContent = 'Заправка'; $('smSub').textContent = f.auto ? 'Посчитано автоматически, поправьте по чеку, если нужно' : ''; $('fCostL').textContent = 'Сумма по чеку, ₽';
@@ -2391,7 +2600,7 @@ const XM = {
     save(id, v, err) { return saveFuel(id, v, err); }, del(id) { S.fuel = S.fuel.filter(x => x.id !== id); return 'Заправка удалена'; }},
   fuelset: {f: ['price', 'tank'], open() { $('smT').textContent = 'Цена литра'; $('smSub').textContent = 'Меняйте, когда цена на заправке изменилась. Старые заправки останутся по старой цене'; setv('fPrice', priceAt(ymd(today())) ? fx(priceAt(ymd(today())), 2) : ''); setv('fTank', (S.tank && S.tank.cap) || TANK0); },
     save(id, v, err) { const p = numD(v('fPrice')), cap = numD(v('fTank')); if (!p || p < 10 || p > 500) return err('Укажите цену литра, например 61,50.'); const d = ymd(today()); S.prices = S.prices.filter(x => x.d !== d); S.prices.push({d, v: p}); if (cap && cap > 30 && cap < 150) S.tank = {cap}; return 'Цена литра ' + fx(p, 2) + ' ₽'; }},
-  exp: {f: ['date', 'cat', 'cost', 'note', 'files'], open() { $('smT').textContent = 'Расход'; $('smSub').textContent = 'Бензин и работы из журнала добавлять не нужно, они считаются сами'; setv('fDate', ymd(today())); $('fCostL').textContent = 'Сумма, ₽'; },
+  exp: {f: ['date', 'cat', 'cost', 'note', 'files'], open() { $('smT').textContent = 'Расход'; $('smSub').textContent = 'Топливо и работы из журнала добавлять не нужно, они считаются сами'; setv('fDate', ymd(today())); $('fCostL').textContent = 'Сумма, ₽'; },
     save(id, v, err) { const sum = num(v('fCost')); if (!sum) return err('Укажите сумму.'); S.exp.push({id: 'x' + Date.now(), d: v('fDate') || ymd(today()), cat: $('fCat').value, sum, note: v('fNote')}); return 'Расход добавлен'; }},
   expedit: {f: ['date', 'cat', 'cost', 'note', 'files'], del: 1, open(id) { const x = S.exp.find(e => e.id === id); resetPF(x.photos); $('smT').textContent = 'Расход'; $('smSub').textContent = ''; $('fCostL').textContent = 'Сумма, ₽'; setv('fDate', x.d); $('fCat').value = x.cat; setv('fCost', x.sum); setv('fNote', x.note); },
     save(id, v, err) { const x = S.exp.find(e => e.id === id), sum = num(v('fCost')); if (!sum) return err('Укажите сумму.'); Object.assign(x, {d: v('fDate') || x.d, cat: $('fCat').value, sum, note: v('fNote')}); }, del(id) { S.exp = S.exp.filter(x => x.id !== id); return 'Расход удалён'; }},
@@ -2467,28 +2676,28 @@ function icsText() {
   const day = d => ymd(d).replace(/-/g, ''), nx = d => { const x = new Date(d); x.setDate(x.getDate() + 1); return x; };
   const escI = s => String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
   const ev = [];
-  const add = (uid, date, title, desc, rrule) => { if (date < t && !rrule) date = nx(t); ev.push(['BEGIN:VEVENT', 'UID:murano-' + uid + '@app', 'DTSTAMP:' + DTS, 'DTSTART;VALUE=DATE:' + day(date), 'DTEND;VALUE=DATE:' + day(nx(date)),
+  const add = (uid, date, title, desc, rrule) => { if (date < t && !rrule) date = nx(t); ev.push(['BEGIN:VEVENT', 'UID:' + CID + '-' + uid + '@app', 'DTSTAMP:' + DTS, 'DTSTART;VALUE=DATE:' + day(date), 'DTEND;VALUE=DATE:' + day(nx(date)),
     'SUMMARY:' + escI(title), 'DESCRIPTION:' + escI(desc)].concat(rrule ? ['RRULE:' + rrule] : [], ['BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + escI(title), 'TRIGGER;RELATED=START:PT9H', 'END:VALARM', 'END:VEVENT']).join('\r\n')); };
   const yNext = (mo, dd) => { const d = new Date(t.getFullYear(), mo - 1, dd); return d < t ? new Date(t.getFullYear() + 1, mo - 1, dd) : d; };
   const os = pd(S.docs.osago);
-  if (os) { const r = new Date(os); r.setDate(r.getDate() - 14); add('osago', r, 'Murano: продлить ОСАГО', 'Полис ' + (os < t ? 'закончился ' : 'заканчивается ') + fd(S.docs.osago)); }
+  if (os) { const r = new Date(os); r.setDate(r.getDate() - 14); add('osago', r, CAR.short + ': продлить ОСАГО', 'Полис ' + (os < t ? 'закончился ' : 'заканчивается ') + fd(S.docs.osago)); }
   const avgDay = (() => { if (S.odo.length < 2) return null; const a = S.odo[0], b = S.odo[S.odo.length - 1], d = (pd(b.d) - pd(a.d)) / DAY; return d >= 14 && b.km > a.km ? (b.km - a.km) / d : null; })();
   items().map(it => Object.assign(it, status(it))).forEach(it => {
     let date = null, how = '';
     if (it.dLeft != null) { date = new Date(t); date.setDate(date.getDate() + it.dLeft); how = 'по сроку'; }
     if (it.kmLeft != null && avgDay) { const d2 = new Date(t); d2.setDate(d2.getDate() + Math.round(it.kmLeft / avgDay)); if (!date || d2 < date) { date = d2; how = 'примерно, по пробегу'; } }
-    if (date) add('svc-' + it.id, date, 'Murano: ' + it.name.toLowerCase(), 'Срок ' + how + '. ' + (it.hint || ''));
+    if (date) add('svc-' + it.id, date, CAR.short + ': ' + it.name.toLowerCase(), 'Срок ' + how + '. ' + (it.hint || ''));
   });
-  add('tax', yNext(11, 15), 'Murano: транспортный налог до 1 декабря', 'Проверьте на Госуслугах', 'FREQ=YEARLY');
-  add('tires-w', yNext(11, 10), 'Murano: поставить зимнюю резину до 1 декабря', '', 'FREQ=YEARLY');
-  add('tires-s', yNext(4, 10), 'Murano: можно ставить летнюю резину', 'Шипованные запрещены с 1 июня', 'FREQ=YEARLY');
-  add('seas-w', yNext(10, 1), 'Murano: подготовка к зиме', 'Чек-лист в приложении, раздел «Обслуживание»', 'FREQ=YEARLY');
-  add('seas-s', yNext(4, 1), 'Murano: подготовка к лету', 'Чек-лист в приложении, раздел «Обслуживание»', 'FREQ=YEARLY');
-  add('insp', yNext(t.getMonth() + 2 > 12 ? 1 : t.getMonth() + 2, 1), 'Murano: осмотр раз в месяц', 'Уровни жидкостей, шины, свет, стуки', 'FREQ=MONTHLY');
-  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Murano//RU', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:Murano'].concat(ev, ['END:VCALENDAR']).join('\r\n');
+  add('tax', yNext(11, 15), CAR.short + ': транспортный налог до 1 декабря', 'Проверьте на Госуслугах', 'FREQ=YEARLY');
+  add('tires-w', yNext(11, 10), CAR.short + ': поставить зимнюю резину до 1 декабря', '', 'FREQ=YEARLY');
+  add('tires-s', yNext(4, 10), CAR.short + ': можно ставить летнюю резину', 'Шипованные запрещены с 1 июня', 'FREQ=YEARLY');
+  add('seas-w', yNext(10, 1), CAR.short + ': подготовка к зиме', 'Чек-лист в приложении, раздел «Обслуживание»', 'FREQ=YEARLY');
+  add('seas-s', yNext(4, 1), CAR.short + ': подготовка к лету', 'Чек-лист в приложении, раздел «Обслуживание»', 'FREQ=YEARLY');
+  add('insp', yNext(t.getMonth() + 2 > 12 ? 1 : t.getMonth() + 2, 1), CAR.short + ': осмотр раз в месяц', 'Уровни жидкостей, шины, свет, стуки', 'FREQ=MONTHLY');
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Murano//RU', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:' + CAR.short].concat(ev, ['END:VCALENDAR']).join('\r\n');
 }
 $('bIcs').addEventListener('click', async () => {
-  const data = icsText(), name = 'murano-napominaniya.ics';
+  const data = icsText(), name = CID + '-napominaniya.ics';
   let dl = null;
   try { dl = window.claude && window.claude.use ? await window.claude.use('downloads') : null; } catch (e) {}
   try {
@@ -2837,11 +3046,14 @@ $('scan').addEventListener('click', async e => {
 });
 
 /* Прогноз расходов */
-const PRICE0 = {oil: 6000, cvt: 20000, plugs: 10000, air: 1500, cabin: 1500, brake: 3000, coolant: 6000, transfer: 3000, rear: 3000, psf: 3000, belt: 4500, chassis: 1500, battery: 0};
+let PRICE0;
+const PRICE_T = {oil: 12000, fuelf: 4000, atf: 20000, air: 2500, cabin: 2000, brake: 3500, coolant: 8000, transfer: 4000, diffs: 6000, psf: 4000, glow: 1000, cardan: 1500, chassis: 2000, battery: 0};
+const PRICE_M = {oil: 6000, cvt: 20000, plugs: 10000, air: 1500, cabin: 1500, brake: 3000, coolant: 6000, transfer: 3000, rear: 3000, psf: 3000, belt: 4500, chassis: 1500, battery: 0};
 function kmPerDay() {
   if (S.odo.length > 1) { const a = S.odo[0], b = S.odo[S.odo.length - 1], dd = (pd(b.d) - pd(a.d)) / DAY; if (dd >= 14 && b.km > a.km) return {v: (b.km - a.km) / dd, assumed: false}; }
   return {v: 50, assumed: true};
 }
+perCar(() => { PRICE0 = CID === 'touareg' ? PRICE_T : PRICE_M; });
 function itemPrice(it) {
   if (it.price) return {v: it.price, est: false};
   const l = S.log.filter(x => x.item === it.id && x.cost).sort((a, b) => b.d.localeCompare(a.d))[0];
@@ -2868,8 +3080,8 @@ function forecast() {
   let fuelMon = null;
   if (recentFuel.length >= 2) { const first = Math.min(...recentFuel.map(f => pd(f.d).getTime())), span = Math.max(30, (t - first) / DAY); fuelMon = recentFuel.reduce((s, f) => s + f.sum, 0) / span * 30.44; }
   else { const pr = priceAt(ymd(t)); if (pr) fuelMon = kpd.v * 30.44 * consRef().v / 100 * pr; }
-  if (fuelMon) for (let m = 0; m < 12; m++) rows.push({d: new Date(t.getFullYear(), t.getMonth() + m, 15), name: 'Бензин', sum: Math.round(fuelMon), est: true, fuel: true});
-  else notes.push('Бензин не учтён: задайте цену литра в «Заправках»');
+  if (fuelMon) for (let m = 0; m < 12; m++) rows.push({d: new Date(t.getFullYear(), t.getMonth() + m, 15), name: CAR.fuel, sum: Math.round(fuelMon), est: true, fuel: true});
+  else notes.push('Топливо не учтено: задайте цену литра в «Заправках»');
   const os = pd(S.docs.osago);
   if (os) { const at = os < t ? t : os; if (at <= end) { const s = lastExp('Страховка'); if (s) rows.push({d: at, name: 'ОСАГО', sum: s, est: true}); else notes.push('ОСАГО не учтено: добавьте прошлую сумму страховки в «Прочие расходы»'); } }
   { let at = new Date(t.getFullYear(), 11, 1); if (at < t) at = new Date(t.getFullYear() + 1, 11, 1); const s = lastExp('Налог'); if (s) rows.push({d: at, name: 'Транспортный налог', sum: s, est: true}); else notes.push('Налог не учтён: добавьте прошлую сумму налога в «Прочие расходы»'); }
@@ -3068,23 +3280,23 @@ async function historyHtml(withCost, withPhotos) {
   }
   const st = fuelStats(), codes = r ? Object.values(r.ecus).flatMap(x => x.codes.map(c => c.code + ' ' + describe(c.code).t)) : [];
   const li = S.insp[0];
-  return '<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>История обслуживания Nissan Murano</title><style>' +
+  return '<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>История обслуживания ' + CAR.name + '</title><style>' +
     'body{font:15px/1.5 -apple-system,system-ui,sans-serif;color:#111;max-width:860px;margin:0 auto;padding:24px 16px}h1{font-size:28px;margin:0 0 4px}h2{font-size:19px;margin:28px 0 8px}' +
     'table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;padding:8px 6px;border-bottom:1px solid #ddd;vertical-align:top}th{color:#666;font-weight:500}small{color:#666}.m{color:#555}.ph img{max-width:220px;max-height:220px;margin:6px 6px 0 0;border:1px solid #ddd;border-radius:6px}' +
     '@media print{.ph img{max-width:160px}}</style></head><body>' +
-    '<h1>История обслуживания</h1><p class="m">Nissan Murano Z51, 3.5 VQ35DE, вариатор, 2011' + (r && r.vin ? ', VIN ' + e(r.vin) : '') + '<br>Пробег: ' + (o ? e(nf(o.km)) + ' км на ' + e(fd(o.d)) : '—') + '</p>' +
+    '<h1>История обслуживания</h1><p class="m">' + CAR.full + (r && r.vin ? ', VIN ' + e(r.vin) : '') + '<br>Пробег: ' + (o ? e(nf(o.km)) + ' км на ' + e(fd(o.d)) : '—') + '</p>' +
     (key ? '<h2>Последние замены</h2><table><tr><th>Работа</th><th>Дата</th><th>Пробег</th></tr>' + key + '</table>' : '') +
     '<h2>Журнал работ</h2>' + (rows ? '<table><tr><th>Дата</th><th>Пробег, км</th><th>Что сделано</th>' + (withCost ? '<th>Сумма</th>' : '') + '</tr>' + rows + '</table>' : '<p>Записей пока нет</p>') +
     (r ? '<h2>Последняя диагностика</h2><p>' + e(fmtDate(r.t)) + ': ' + (codes.length ? 'ошибки ' + e(codes.join('; ')) : 'ошибок нет') + '</p>' : '') +
     (st.avg ? '<h2>Расход топлива</h2><p>' + e(fx(st.avg, 1)) + ' л/100 км по заправкам до полного бака</p>' : '') +
     (li ? '<h2>Последний осмотр</h2><p>' + e(fd(li.d)) + (li.note ? ': ' + e(li.note) : '') + '</p>' : '') +
-    '<p class="m" style="margin-top:32px">Сформировано ' + e(fd(ymd(today()))) + ' в приложении «Murano диагностика». Данные внесены владельцем автомобиля</p></body></html>';
+    '<p class="m" style="margin-top:32px">Сформировано ' + e(fd(ymd(today()))) + '. Данные внесены владельцем автомобиля</p></body></html>';
 }
 XM.hist = {f: ['histopts'], open() { $('smT').textContent = 'История для продажи'; $('smSub').textContent = 'Скачается файл со всеми работами, пробегом и фото. Его можно открыть на телефоне, отправить покупателю или распечатать в PDF через «Поделиться» → «Напечатать»'; $('hCost').checked = false; $('hPhotos').checked = true; },
   save() { const c = $('hCost').checked, p = $('hPhotos').checked; setTimeout(() => saveHistory(c, p), 0); return 'Готовлю файл…'; }};
 async function saveHistory(withCost, withPhotos) {
   try {
-    const data = await historyHtml(withCost, withPhotos), name = 'murano-istoriya-obsluzhivaniya.html';
+    const data = await historyHtml(withCost, withPhotos), name = CID + '-istoriya-obsluzhivaniya.html';
     let dl = null;
     try { dl = window.claude && window.claude.use ? await window.claude.use('downloads') : null; } catch (e) {}
     if (dl) { await dl.save({filename: name, data}); toast('Файл готов', null); return; }
@@ -3095,10 +3307,9 @@ async function saveHistory(withCost, withPhotos) {
 $('bHist').addEventListener('click', () => openM('hist'));
 
 /* ---------- Здоровье машины ---------- */
-const NKEY = 'murano.notes.v1';
 const NOTES0 = '';
-try { $('notes').value = localStorage.getItem(NKEY) ?? NOTES0; } catch (e) { $('notes').value = NOTES0; }
-$('notes').addEventListener('input', () => { try { localStorage.setItem(NKEY, $('notes').value); } catch (e) {} });
+perCar(() => { const n0 = CID === 'murano' ? NOTES0 : ''; try { $('notes').value = localStorage.getItem(K('notes.v1')) ?? n0; } catch (e) { $('notes').value = n0; } });
+$('notes').addEventListener('input', () => { try { localStorage.setItem(K('notes.v1'), $('notes').value); } catch (e) {} });
 
 function analyze() {
   const H = loadH(), r = H[0] || null, isDemo = !!(r && r.demo);
@@ -3122,7 +3333,7 @@ function analyze() {
     cvtC.forEach(c => done.add(c.code)); done.add('P0700');
   }
   const absC = codes.filter(c => /^(P0500|P1212|U0121|C)/.test(c.code));
-  if (absC.length) { add(2, 'Ошибки', 'Проблема со скоростью колёс или блоком ABS/VDC', absC.map(c => c.code).join(', '), 'Проверить датчики ABS и ступичные подшипники. Лампа VDC и стук спереди могут быть отсюда'); absC.forEach(c => done.add(c.code)); }
+  if (absC.length && CID === 'murano') { add(2, 'Ошибки', 'Проблема со скоростью колёс или блоком ABS/VDC', absC.map(c => c.code).join(', '), 'Проверить датчики ABS и ступичные подшипники. Лампа VDC и стук спереди могут быть отсюда'); absC.forEach(c => done.add(c.code)); }
   // ошибки по одной
   codes.filter(c => !done.has(c.code)).forEach(c => {
     const d = describe(c.code), pend = c.kinds.length === 1 && c.kinds[0] === 'pending';
@@ -3189,6 +3400,11 @@ function analyze() {
   if (none.length) add(1, 'Обслуживание', 'Неизвестно, когда делали ' + none.length + ' ' + plural(none.length, 'работу', 'работы', 'работ'), none.map(x => x.name.toLowerCase()).join(', '), 'Если не помните, лучше сделать и отметить, чтобы приложение считало сроки');
   docs().filter(d => d.id === 'osago' && (d.st === 'over' || d.st === 'soon')).forEach(d => add(d.st === 'over' ? 3 : 2, 'Документы', d.st === 'over' ? 'ОСАГО просрочено' : 'ОСАГО скоро закончится', d.txt, 'Оформить полис до следующей поездки'));
 
+  // форсунки
+  const J = CAR.inj ? loadJ()[0] : null;
+  if (J && !!J.demo === isDemo) jCyls(J).filter(x => jst(x.v) !== 'ok').forEach(x => add(jst(x.v) === 'over' ? 3 : 2, 'Форсунки', 'Насос-форсунка цилиндра ' + x.n + ': подача отклоняется', sgn(x.v, 2) + ' мг/ход, замер ' + fmtDate(J.t),
+    'Повторить замер на прогретом моторе. Если повторится, проверить жгут форсунок, компрессию и саму насос-форсунку'));
+
   const li = S.insp[0];
   if (!li) add(1, 'Осмотр', 'Осмотр ещё не проводился', 'Уровни жидкостей, шины, свет и стуки не видно через OBD', 'Пройдите короткий осмотр в разделе «Обслуживание»');
   else {
@@ -3224,7 +3440,7 @@ function renderHealth() {
 }
 function reportText() {
   const A = analyze(), r = A.r, o = odoLast(), L = [];
-  L.push('Nissan Murano Z51, 3.5 VQ35DE, вариатор, 2011' + (r && r.vin && !r.demo ? ', VIN ' + r.vin : ''));
+  L.push(CAR.full + (r && r.vin && !r.demo ? ', VIN ' + r.vin : ''));
   if (o) L.push('Пробег: ' + nf(o.km) + ' км (' + fd(o.d) + ')');
   if (r) {
     L.push('', 'Проверка ' + (r.demo ? '(демо) ' : '') + fmtDate(r.t) + ': Check Engine ' + (Object.values(r.ecus).some(e => e.mil) ? 'горит' : 'не горит') + (r.volt ? ', напряжение ' + r.volt : ''));
@@ -3237,6 +3453,8 @@ function reportText() {
       if (cyl.length) L.push('Пропуски по цилиндрам (среднее): ' + cyl.join(', '));
     }
   }
+  const J = CAR.inj ? loadJ()[0] : null;
+  if (J && jCyls(J).length) L.push('', 'Отклонение подачи по цилиндрам, мг/ход' + (J.demo ? ' (демо)' : '') + ', ' + fmtDate(J.t) + ': ' + jCyls(J).map(x => x.n + ': ' + sgn(x.v, 2)).join(', '));
   const notes = $('notes').value.trim();
   if (notes) L.push('', 'Жалобы владельца:', ...notes.split('\n').filter(Boolean).map(x => '- ' + x.trim()));
   if (A.F.length) L.push('', 'Что проверить:', ...A.F.map((f, i) => (i + 1) + '. ' + f.title + (f.detail ? ' (' + f.detail.replace(/\.$/, '') + ')' : '') + '. ' + f.todo.replace(/\.?$/, '.')));
@@ -3248,6 +3466,272 @@ $('bReport').addEventListener('click', async () => {
   catch (e) { $('reportPre').textContent = t; $('reportBox').hidden = false; $('bReport').textContent = 'Скопируйте текст ниже'; }
   setTimeout(() => { $('bReport').textContent = 'Скопировать отчёт для сервиса'; }, 3000);
 });
+
+/* ---------- Блок VW: группы измерений, только чтение ---------- */
+const hxs = a => a.map(v => v.toString(16).toUpperCase().padStart(2, '0')).join('');
+const hexLines = raw => raw.split(/[\r\n]+/).map(l => l.trim()).filter(l => /^[0-9A-F\s]+$/i.test(l)).map(l => l.replace(/\s/g, '').toUpperCase());
+const pairs = h => (h.match(/../g) || []).map(v => parseInt(v, 16));
+
+// по CAN: транспортный протокол VW TP 2.0 поверх «сырых» кадров адаптера
+function vagCan(addr) {
+  let rx = '', ts = 0, rs = 0;
+  const frames = raw => hexLines(raw).filter(l => l.length > 3 && l.length % 2 === 1 && l.slice(0, 3) === rx).map(l => pairs(l.slice(3)));
+  const io = async b => frames(await cmd(hxs(b), 3000));
+  return {
+    kind: 'CAN',
+    async open(st) {
+      rx = (0x200 + addr).toString(16).toUpperCase();
+      for (const c of ['ATPBC001', 'ATSPB', 'ATH1', 'ATCAF0', 'ATAT0', 'ATST' + st, 'ATSH200', 'ATCRA' + rx]) await cmd(c);
+      const r = (await io([addr, 0xC0, 0x00, 0x10, 0x00, 0x03, 0x01])).find(b => b[1] === 0xD0 && b.length >= 7);
+      if (!r) throw new Error('vagnoans');
+      const id = (lo, hi) => (((hi & 15) << 8) | lo).toString(16).toUpperCase().padStart(3, '0');
+      rx = id(r[2], r[3]);
+      await cmd('ATSH' + id(r[4], r[5])); await cmd('ATCRA' + rx);
+      ts = rs = 0;
+      if (!(await io([0xA0, 0x0F, 0x8A, 0xFF, 0x32, 0xFF])).some(b => b[0] === 0xA1)) throw new Error('vagnoans');
+      const s = await this.kwp([0x10, 0x89]);
+      if (!s) throw new Error('vagnoans');
+    },
+    async kwp(req) {
+      const d = [req.length >> 8, req.length & 255, ...req];
+      let got = [];
+      for (let i = 0; i < d.length; i += 7) { got = await io([(i + 7 >= d.length ? 0x10 : 0x20) | ts, ...d.slice(i, i + 7)]); ts = (ts + 1) & 15; }
+      let acc = [], len = -1;
+      for (let g = 0; g < 8; g++) {
+        let ack = null, fin = false;
+        for (const f of got) {
+          const op = f[0] >> 4, sq = f[0] & 15;
+          if (f[0] === 0xA8) throw new Error('vagclosed');
+          if (op > 3) continue;
+          if (sq !== rs) { if (op < 2) ack = rs; continue; }
+          rs = (rs + 1) & 15;
+          let p = f.slice(1);
+          if (len < 0) { len = ((p[0] << 8) | p[1]) & 0x7FFF; p = p.slice(2); }
+          acc.push(...p);
+          if (op < 2) ack = rs;
+          if (op & 1) fin = true;
+        }
+        got = ack != null ? await io([0xB0 | ack]) : [];
+        if (fin) {
+          const m = acc.slice(0, len); acc = []; len = -1;
+          if (!(m[0] === 0x7F && m[2] === 0x78)) return m;
+        }
+        if (!got.length) got = await io([0xA3]);
+      }
+      return null;
+    },
+    async close() { try { await cmd('A8', 1500); } catch (e) {} }
+  };
+}
+
+// по K-Line (машины до ноября 2006): KWP2000, быстрая или медленная инициализация
+function vagKline(addr) {
+  const a = hxs([addr]);
+  const ask = async (b, t) => hexLines(await cmd(hxs(b), t)).filter(l => l.length % 2 === 0).map(pairs);
+  return {
+    kind: 'K-Line',
+    async open() {
+      for (const sp of ['5', '4']) {
+        for (const c of ['ATPC', 'ATAL', 'ATH0', 'ATSP' + sp, 'ATSH81' + a + 'F1', 'ATWM81' + a + 'F13E', 'ATAT0', 'ATST64'].concat(sp === '4' ? ['ATIIA' + a] : [])) await cmd(c);
+        const r = await ask([0x10, 0x89], 12000);
+        if (r.some(b => b[0] === 0x50 || (b[0] === 0x7F && b[1] === 0x10))) return;
+      }
+      throw new Error('vagnoans');
+    },
+    async kwp(req) { const r = await ask(req, 5000); return r.find(b => b[0] === (req[0] | 0x40)) || r.find(b => b[0] === 0x7F) || null; },
+    async close() { try { await cmd('ATPC', 1500); } catch (e) {} }
+  };
+}
+async function vagRestore() {
+  for (const c of ['ATPC', 'ATD', 'ATE0', 'ATL0', 'ATS0', can ? 'ATH1' : 'ATH0', 'ATAT1', 'ATSP' + proto.toString(16).toUpperCase()]) { try { await cmd(c); } catch (e) {} }
+}
+async function vagOpen(addr) {
+  let err = null;
+  for (const mk of can ? [vagCan, vagKline] : [vagKline, vagCan]) {
+    for (const st of mk === vagCan ? ['19', '32'] : ['']) {
+      const v = mk(addr);
+      try { await v.open(st); return v; } catch (e) { err = e; await v.close(); }
+    }
+    await vagRestore();
+  }
+  throw err || new Error('vagnoans');
+}
+async function vagGroup(v, g) {
+  for (let i = 0; i < 2; i++) {
+    const m = await v.kwp([0x21, g]);
+    if (m && m[0] === 0x61 && m[1] === g) { const f = []; for (let k = 2; k + 2 < m.length && f.length < 4; k += 3) f.push(m.slice(k, k + 3)); return f; }
+    if (m && m[0] === 0x7F) return null;
+  }
+  return null;
+}
+// значение поля: тип формулы и два байта
+function mb([t, a, b]) {
+  const R = {
+    0x01: [a * b * 0.2, 'об/мин', 0], 0x02: [a * b * 0.002, '%', 1], 0x03: [a * b * 0.002, '°', 1], 0x04: [Math.abs(b - 127) * 0.01 * a, b > 127 ? '° после ВМТ' : '° до ВМТ', 1],
+    0x05: [a * (b - 100) * 0.1, '°C', 0], 0x06: [a * b * 0.001, 'В', 1], 0x07: [a * b * 0.01, 'км/ч', 0], 0x09: [(b - 127) * 0.02 * a, '°', 1], 0x0F: [a * b * 0.01, 'мс', 2],
+    0x12: [a * b * 0.04, 'мбар', 0], 0x14: [a * (b - 128) / 128, '%', 1], 0x15: [a * b * 0.001, 'В', 1], 0x16: [a * b * 0.001, 'мс', 2], 0x17: [b * a / 256, '%', 1], 0x1A: [b - a, '°C', 0],
+    0x21: [a ? 100 * b / a : 100 * b, '%', 0], 0x22: [(b - 128) * 0.01 * a, 'кВт', 1], 0x23: [a * b * 0.01, 'л/ч', 1], 0x27: [b * a / 256, 'мг/ход', 1], 0x2F: [(b - 128) * a, 'мкс', 0],
+    0x31: [a * b / 40, 'мг/ход', 0], 0x33: [(b - 128) / 255 * a, 'мг/ход', 2], 0x36: [a * 256 + b, '', 0], 0x37: [a * b / 200, 'с', 1], 0x51: [(a * 112000 + b * 436) / 1000, '°', 1], 0x5E: [a * (b / 50 - 1), 'Нм', 0]
+  }[t];
+  if (R) return {v: R[0], u: R[1], d: R[2], t};
+  if (t === 0x11) return {v: null, u: '', s: String.fromCharCode(a, b).trim(), t};
+  return {v: a * 256 + b, u: '', d: 0, raw: true, t};
+}
+const mbTxt = f => { const x = mb(f); return x.s != null ? x.s : fx(x.v, x.d) + (x.u ? ' ' + x.u : ''); };
+
+/* ---------- Форсунки ---------- */
+const JGRP = [1, 4, 7, 13, 14, 18, 19, 23, 24], JOK = 1, JMAX = 2.8;
+function loadJ() { try { return JSON.parse(localStorage.getItem(K('inj.v1')) || '[]'); } catch (e) { return []; } }
+function saveJ(j) { try { localStorage.setItem(K('inj.v1'), JSON.stringify(j.slice(0, 30))); } catch (e) {} }
+const jst = v => Math.abs(v) > JMAX ? 'over' : Math.abs(v) > JOK ? 'soon' : 'ok';
+const sgn = (v, d) => (v > 0 ? '+' : '') + fx(v, d);
+function jDev(bl) {
+  const smp = bl.smp && bl.smp.length ? bl.smp : [bl.g];
+  const one = g => [13, 14].flatMap(n => (g[n] || []).map(mb).filter(x => x.t === 0x33 || x.t === 0x27).map(x => x.v)).slice(0, 5);
+  const L = smp.map(one).filter(x => x.length);
+  if (!L.length) return [];
+  return L[0].map((_, i) => { const a = L.map(x => x[i]).filter(x => x != null); return a.reduce((s, x) => s + x, 0) / a.length; });
+}
+const jCyls = J => J.blocks.flatMap((bl, bi) => jDev(bl).map((v, i) => ({n: bi * 5 + i + 1, v})));
+const jSay = (t, err) => { $('injMsg').textContent = t; $('injMsg').classList.toggle('err', !!err); };
+
+async function readInj() {
+  if (!link || busy) return;
+  busy = true; setChip(); injUi();
+  const J = {t: Date.now(), demo, eng: engT(), blocks: []};
+  let fail = null;
+  try {
+    for (const addr of engT() === '50' ? [0x01, 0x11] : [0x01]) {
+      jSay('Соединяюсь с блоком двигателя' + (addr === 0x11 ? ' второго ряда' : '') + '…');
+      let v;
+      try { v = await vagOpen(addr); } catch (e) { if (addr === 0x11 && J.blocks.length) { J.no2 = true; break; } throw e; }
+      const bl = {addr, kind: v.kind, g: {}, smp: []};
+      for (const g of JGRP) { jSay('Читаю группу ' + g + '…'); const f = await vagGroup(v, g); if (f && f.length) bl.g[g] = f; }
+      for (let i = 0; i < 3; i++) { jSay('Усредняю отклонения, ' + (i + 1) + ' из 3…'); const s = {}; for (const g of [13, 14]) { const f = bl.g[g] ? await vagGroup(v, g) : null; if (f) s[g] = f; } if (Object.keys(s).length) bl.smp.push(s); await sleep(demo ? 100 : 400); }
+      await v.close(); await vagRestore();
+      J.blocks.push(bl);
+    }
+  } catch (e) { fail = String(e && e.message || e); log('✕', 'форсунки: ' + fail); try { await vagRestore(); } catch (x) {} }
+  busy = false; setChip();
+  if (J.blocks.length && J.blocks.some(b => Object.keys(b.g).length)) {
+    const L = loadJ(); L.unshift(J); saveJ(L); renderInj();
+    const c = jCyls(J), bad = c.filter(x => jst(x.v) !== 'ok');
+    jSay(!c.length ? 'Блок ответил, но отклонений в группах 13 и 14 нет. Посмотрите «Все данные блока» внизу' : bad.length ? 'Проверьте: ' + bad.map(x => 'цилиндр ' + x.n).join(', ') + (J.no2 ? '. Второй блок, цилиндры 6–10, не ответил' : '') : 'Все прочитанные цилиндры близко к нулю' + (J.no2 ? '. Второй блок, цилиндры 6–10, не ответил' : ''));
+  } else { injUi(); jSay('Блок двигателя не ответил по протоколу VW. Включите зажигание и попробуйте снова. Если не поможет, скопируйте технический журнал в «Диагностике» и пришлите Claude', true); }
+  try { renderHealth(); } catch (e) {}
+}
+async function readAnyGroup() {
+  const g = numD($('grpN').value);
+  if (!link || busy) { $('grpOut').textContent = 'Сначала подключите адаптер'; return; }
+  if (!g || g < 1 || g > 255) { $('grpOut').textContent = 'Введите номер от 1 до 255'; return; }
+  busy = true; setChip(); injUi(); $('grpOut').textContent = 'Читаю…';
+  try { const v = await vagOpen(0x01), f = await vagGroup(v, g); await v.close(); await vagRestore(); $('grpOut').textContent = f ? 'Группа ' + g + ': ' + f.map(mbTxt).join('  ·  ') : 'Такой группы в блоке нет'; }
+  catch (e) { log('✕', 'группа: ' + (e && e.message || e)); await vagRestore(); $('grpOut').textContent = 'Блок не ответил'; }
+  busy = false; setChip(); injUi();
+}
+function injUi() {
+  $('bInj').disabled = busy; $('bInj').hidden = !link; $('injConn').hidden = $('bInjDemo').hidden = !!link; $('bInjDemo').disabled = busy;
+}
+function renderInj() {
+  injUi();
+  const L = loadJ(), J = L[0], none = '<p class="tiny">Появится после первого замера</p>';
+  $('injWhen').textContent = J ? fmtDate(J.t) + (J.demo ? ' · демо' : '') : 'замеров не было';
+  const c = J ? jCyls(J) : [], nCyl = engT() === '50' ? 10 : 5;
+  const rows = c.length ? c : Array.from({length: nCyl}, (_, i) => ({n: i + 1, v: null}));
+  $('injDev').innerHTML = '<div class="dvs">' + rows.map(x => {
+    const w = x.v == null ? 0 : Math.min(50, Math.abs(x.v) / 4 * 50), st = x.v == null ? 'none' : jst(x.v);
+    return '<div class="dv st-' + st + '"><span>Цилиндр ' + x.n + '</span><div class="dvt"><i style="' + (x.v < 0 ? 'right:50%' : 'left:50%') + ';width:' + w.toFixed(1) + '%"></i></div><b>' + (x.v == null ? '—' : sgn(x.v, 2)) + '</b></div>';
+  }).join('') + '<div class="dv dvl"><span></span><div class="dvt"><em>−4</em><em>0</em><em>+4</em></div><b>мг/ход</b></div></div>';
+  // подача
+  const g = J && J.blocks[0] ? J.blocks[0].g : {}, f = (n, i, u) => { const x = g[n] && g[n][i] ? mb(g[n][i]) : null; return x && (!u || u.test(x.u)) ? x : null; };
+  const F = [['Обороты', f(1, 0, /об/)], ['Подача топлива', f(1, 1, /мг/)], ['Длительность впрыска', f(1, 2)], ['Охлаждающая жидкость', f(1, 3, /°C/)], ['Топливо', f(7, 0, /°C/)], ['Угол торсиона', f(4, 3, /°/)]].filter(x => x[1]);
+  $('injFeed').innerHTML = F.length ? F.map(([k, x]) => '<div>' + k + '<b>' + fx(x.v, x.d) + (/^°C?$/.test(x.u) ? ' ' + x.u : '') + '</b>' + (/^°C?$/.test(x.u) ? '' : '<small>' + x.u + '</small>') + '</div>').join('') : none;
+  const cool = f(1, 3, /°C/), rpm = f(1, 0, /об/), warn = [];
+  if (cool && cool.v < 80) warn.push('мотор не прогрет: ' + fx(cool.v, 0) + ' °C, нужно от 80');
+  if (rpm && (rpm.v < 600 || rpm.v > 1100)) warn.push(rpm.v < 100 ? 'мотор заглушен' : 'не холостые обороты: ' + fx(rpm.v, 0));
+  $('injWarn').hidden = !warn.length; $('injWarnT').textContent = warn.length ? 'Замер может быть неточным: ' + warn.join('; ') : '';
+  // клапаны
+  const cyl = ns => J ? J.blocks.flatMap((b, bi) => ns.flatMap(n => b.g[n] || []).slice(0, 5).map((x, i) => [bi * 5 + i + 1, mbTxt(x)])) : [];
+  const tab = (t, a) => a.length ? '<h3 class="hh">' + t + '</h3><div class="cyl c5">' + a.map(([n, x]) => '<div>Цилиндр ' + n + '<b>' + esc(x) + '</b></div>').join('') + '</div>' : '';
+  $('injSw').innerHTML = tab('Отклонение времени срабатывания клапана', cyl([23, 24])) + tab('Состояние электрической части, норма 0', cyl([18, 19]));
+  // обратка
+  const R = S.ret.slice().sort((a, b) => b.d.localeCompare(a.d));
+  $('retList').innerHTML = R.length ? R.map(x => { const lo = x.pf != null && x.pf < 6, hi = x.pf != null && x.pf > 10.5; return '<li><div><b>Подача ' + (x.pf != null ? fx(x.pf, 1) + ' бар' : '—') + ', обратка ' + (x.pr != null ? fx(x.pr, 1) + ' бар' : '—') + '</b><p>' + esc(fd(x.d)) + (x.note ? ' · ' + esc(x.note) : '') + '</p>' +
+    (x.pf != null ? '<p class="tw"><span class="dt" style="--c:' + (lo || hi ? 'var(--yel)' : 'var(--grn)') + '"></span>' + (lo ? 'Подача ниже ориентира' : hi ? 'Подача выше ориентира' : 'Подача в пределах ориентира') + '</p>' : '') + '</div><div class="jact"><button class="ghost" data-rdel="' + esc(x.id) + '">Удалить</button></div></li>'; }).join('')
+    : '<li><p>Замеров манометром пока нет</p></li>';
+  // история
+  $('injHist').innerHTML = L.length ? L.map((x, i) => '<li><div><b>' + esc(fmtDate(x.t)) + (x.demo ? ' · демо' : '') + '</b><p>' + (jCyls(x).map(q => q.n + ': ' + sgn(q.v, 2)).join('  ') || 'без отклонений по цилиндрам') + '</p></div><div class="jact"><button class="ghost" data-jdel="' + i + '">Удалить</button></div></li>').join('') : '<li><p>Прочитайте форсунки до и после ремонта, и здесь будет видно разницу</p></li>';
+  clip('injHist', 5);
+  $('injRaw').textContent = J ? J.blocks.map((b, i) => (J.blocks.length > 1 ? 'Блок ' + (i + 1) + ', ' : '') + b.kind + '\n' + Object.entries(b.g).map(([n, a]) => String(n).padStart(3, '0') + '  ' + a.map(mbTxt).join('  |  ') + '\n     ' + a.map(hxs).join(' ')).join('\n')).join('\n\n') : 'Пусто';
+}
+$('bInj').addEventListener('click', readInj);
+$('bGrp').addEventListener('click', readAnyGroup);
+$('bInjDemo').addEventListener('click', async () => {
+  if (link || busy) return;
+  demo = true; const l = demoLink(); busy = true; setChip(); injUi(); jSay('Подключаюсь к демо-машине…');
+  try { await l.open(); link = l; await initElm(); } catch (e) { link = null; }
+  progOff(); busy = false; setChip(); injUi();
+  if (link) readInj();
+});
+$('bRet').addEventListener('click', () => openM('ret'));
+$('retList').addEventListener('click', e => { const b = e.target.closest('[data-rdel]'); if (!b) return; const prev = JSON.stringify(S); S.ret = S.ret.filter(x => x.id !== b.dataset.rdel); saveS(); renderInj(); toast('Замер удалён', prev); });
+$('injHist').addEventListener('click', e => { const b = e.target.closest('[data-jdel]'); if (!b) return; const L = loadJ(); L.splice(+b.dataset.jdel, 1); saveJ(L); renderInj(); });
+
+/* ---------- Выбор и определение машины ---------- */
+const vinMap = () => { try { return JSON.parse(localStorage.getItem(VINKEY) || '{}'); } catch (e) { return {}; } };
+function carByVin(v) {
+  const m = vinMap()[v];
+  if (CARS[m]) return m;
+  return /^(JN|Z8N|SJN|VSK|[1345]N)/.test(v) ? 'murano' : /^(WV|XW8|3VW|1VW)/.test(v) ? 'touareg' : null;
+}
+async function detectCar() {
+  setMsg('Определяю машину…');
+  const vin = await readVin();
+  link.vin = vin;
+  let id = vin ? carByVin(vin) : null, sure = !!id;
+  if (!id) {
+    // без VIN: Murano отвечает только по CAN и отдаёт коррекции бензиновой смеси
+    const m = msgs(await cmd('0100', 6000)).find(x => x.b[0] === 0x41 && x.b[1] === 0 && x.b.length >= 6 && ecuName(x.h) === 'Двигатель');
+    const d = msgs(await cmd('0101')).find(x => x.b[0] === 0x41 && x.b[1] === 1 && x.b.length >= 6 && ecuName(x.h) === 'Двигатель');
+    if (m) id = !can || !(m.b[2] & 4) || (d && d.b[3] & 8) ? 'touareg' : 'murano';
+  }
+  if (!id) { toast('Машину определить не удалось, выбрана ' + CAR.short + '. Сменить можно сверху', null); return; }
+  if (id !== CID) setCar(id);
+  toast((sure ? 'Подключён ' : 'Похоже, это ') + CARS[id].name + (sure ? '' : '. Если нет, выберите машину сверху'), null);
+}
+function setCar(id) {
+  if (!CARS[id] || id === CID) return;
+  CID = id; CAR = CARS[id];
+  try { localStorage.setItem(CARKEY, id); } catch (e) {}
+  PER.forEach(f => f());
+  undoState = null; IDR = {}; tdTab = null; tdAnim = true; OPEN.clear(); $('toast').hidden = true;
+  paintCar();
+  if (location.hash === '#inj' && !CAR.inj) history.replaceState(null, '', '#today');
+  route(); render(loadH()[0], false); renderHist(); renderSvc(); renderTrips(); setChip();
+}
+function paintCar() {
+  $('carN').textContent = CAR.name;
+  $('qaInj').hidden = !CAR.inj;
+  $('carL').innerHTML = Object.entries(CARS).map(([k, c]) => '<button type="button" class="carr" data-car="' + k + '" aria-pressed="' + (k === CID) + '"><b>' + c.name + '</b><span>' + (k === 'murano' ? '3.5 бензин, вариатор' : 'дизель TDI, насос-форсунки') + '</span></button>').join('');
+  $('carE').hidden = !CAR.inj;
+  $('carE').querySelectorAll('[data-eng]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.eng === engT())));
+}
+$('carB').addEventListener('click', () => { paintCar(); $('carM').hidden = false; $('carOk').focus(); });
+const closeCar = () => { $('carM').hidden = true; $('carB').focus({preventScroll: true}); };
+$('carOk').addEventListener('click', closeCar);
+$('carM').addEventListener('click', e => {
+  if (e.target === $('carM')) { closeCar(); return; }
+  const g = e.target.closest('[data-eng]');
+  if (g) { try { localStorage.setItem(ENGKEY, g.dataset.eng); } catch (x) {} paintCar(); if (!$('vInj').hidden) renderInj(); return; }
+  const b = e.target.closest('[data-car]');
+  if (!b || b.dataset.car === CID) return;
+  if (busy) { toast('Сначала дождитесь конца проверки или поездки', null); return; }
+  if (link && demo) { link.close(); link = null; demo = false; }
+  if (link && link.vin) { const m = vinMap(); m[link.vin] = b.dataset.car; try { localStorage.setItem(VINKEY, JSON.stringify(m)); } catch (x) {} }
+  setCar(b.dataset.car);
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('carM').hidden) closeCar(); });
+paintCar();
 
 route();
 const last = loadH()[0];
